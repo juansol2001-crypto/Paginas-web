@@ -450,6 +450,25 @@ td.sw-b{color:#1F7A4D;font-weight:700}
 @media (max-width:900px){.alerts{grid-template-columns:1fr}}
 /* ===== integraciones: próximamente ===== */
 .soon{font-style:normal;font-size:11px;font-weight:700;color:var(--navy);background:var(--accent-2);border-radius:999px;padding:2px 7px;margin-left:4px;vertical-align:1px}
+/* ===== caso de éxito ===== */
+.caso{margin-top:30px;background:var(--navy);color:#fff;border-radius:28px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.caso-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:5px 10px;border-radius:999px}
+.caso h3{font-family:var(--f-display);font-weight:500;font-size:clamp(28px,3vw,40px);margin:14px 0 6px}
+.caso-r{margin:0;color:#DCE6EB;font-size:16px;line-height:1.45}
+.caso-n{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.caso-n div{background:rgba(255,255,255,.07);border-radius:16px;padding:14px}
+.caso-n b{display:block;font-family:var(--f-display);font-weight:500;font-size:32px;line-height:1}
+.caso-n span{display:block;margin-top:6px;font-size:13.5px;color:#C9D6DC}
+.caso small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A9C4CF;margin-bottom:8px}
+.caso-antes{font-size:15.5px;line-height:1.5;color:#DCE6EB;border-left:3px solid rgba(169,196,207,.45);padding-left:14px}
+.caso-d{background:#fff;color:#1C2733;border-radius:20px;padding:24px}
+.caso-d small{color:#2E7A55}
+.caso-d ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.caso-d li{position:relative;padding-left:28px;font-size:16px;line-height:1.45}
+.caso-d li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#E3F1E8;color:#1F7A4D;font-size:12px;font-weight:700;display:grid;place-items:center}
+.caso-next{margin:18px 0 0;padding-top:14px;border-top:1px solid #E6ECEF;color:var(--muted);font-size:14.5px}
+@media (max-width:900px){.caso{grid-template-columns:1fr;padding:22px;gap:22px}.caso-n b{font-size:26px}}
+
 /* ===== precio principal ===== */
 .pm-l .btn{margin-top:22px}
 .pmain{margin-top:34px;background:var(--navy);color:#fff;border-radius:28px;padding:32px;display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:center}
@@ -607,6 +626,26 @@ td.sw-b{color:#1F7A4D;font-weight:700}
     <h2 id="t-cl">Clientes</h2>
     <p class="lead">Tocá una web para visitarla.</p>
     <div class="cases" id="cases"></div>
+    <article class="caso" aria-labelledby="t-caso">
+      <div class="caso-l">
+        <span class="caso-k">Caso</span>
+        <h3 id="t-caso">Granja Los Abrojos</h3>
+        <p class="caso-r">Distribuidora de carne, pollo, huevos y quesos en zona norte del Gran Buenos Aires.</p>
+        <div class="caso-n"><div><b>180</b><span>clientes</span></div><div><b>100</b><span>pedidos por semana</span></div><div><b>5</b><span>proveedores</span></div></div>
+        <div class="caso-antes"><small>Antes</small>Los pedidos llegaban por WhatsApp y se pasaban a mano a un Excel. Las cuentas, los gastos y los proveedores estaban en planillas sueltas.</div>
+      </div>
+      <div class="caso-d">
+        <small>Ahora, con Me Encargo</small>
+        <ul>
+          <li>Pedidos y reparto organizados por zona y día, con el peso real de cada entrega.</li>
+          <li>Stock con compra sugerida a cada proveedor.</li>
+          <li>Cobros y saldo de cada cliente, con recordatorio por WhatsApp.</li>
+          <li>Estado de resultados del mes, que le llega por mail el primer lunes.</li>
+          <li>Todo se descarga en Excel cuando quiere.</li>
+        </ul>
+        <p class="caso-next">Próximo paso: el asistente de WhatsApp que lee los pedidos y los carga solo.</p>
+      </div>
+    </article>
   </section>
 
   <section class="more" id="integraciones" aria-labelledby="t-i">

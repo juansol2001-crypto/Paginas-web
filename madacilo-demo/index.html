@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Distribuidora Madacilo · Demo del sistema de pedidos y stock</title>
+<meta name="description" content="Demo del sistema de pedidos y stock para Distribuidora Madacilo, hecha por Me Encargo.">
+<meta name="theme-color" content="#22160F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4EDE2;--card:#FFFDF9;--ink:#22160F;--soft:#5B4A3E;--line:#E3D7C6;--wood:#8A4F1F;--amber:#E2A33A;--amber-bg:#FCEFD6;--ok:#2F6B2F;--ok-bg:#E3F0DC;--warn:#8A5A00;--warn-bg:#FBEFD2;--bad:#A32020;--bad-bg:#FBE2E2;--wa:#25D366;--wa-ink:#0B2E17;--r:12px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Public Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--wood)}
+.demo-bar{background:var(--amber);color:var(--ink);font-size:14px;line-height:1.35;padding:8px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.demo-bar button{background:none;border:0;padding:6px 4px;font-weight:700;text-decoration:underline;cursor:pointer;min-height:32px}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);padding:12px 16px 0}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:980px;margin:0 auto}
+header h1{font:600 22px/1.1 Oswald,'Arial Narrow',sans-serif;margin:0;letter-spacing:.02em}
+.demo-tag{font:700 12px/1 'Public Sans',sans-serif;background:var(--amber);color:var(--ink);border-radius:999px;padding:4px 8px;margin-left:8px;vertical-align:3px;letter-spacing:.04em}
+.who{font-size:13px;color:#CDBFB2}
+nav{display:flex;gap:2px;overflow-x:auto;padding:8px 0 0;scrollbar-width:none;max-width:980px;margin:0 auto}
+nav::-webkit-scrollbar{display:none}
+nav a{color:#CDBFB2;text-decoration:none;padding:10px 12px 12px;white-space:nowrap;border-bottom:3px solid transparent;font-size:15px}
+nav a.on{color:#fff;border-color:var(--amber)}
+nav .n{display:inline-block;min-width:20px;padding:1px 6px;border-radius:999px;background:var(--amber);color:var(--ink);font-size:12px;font-weight:700;margin-left:5px;text-align:center}
+main{max-width:980px;margin:0 auto;padding:16px 14px 120px}
+h2{font:600 26px/1.15 Oswald,'Arial Narrow',sans-serif;margin:4px 0 12px}
+h2.cap::first-letter{text-transform:uppercase}
+h3{font-size:17px;margin:22px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+a.card{display:block;text-decoration:none;color:inherit}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.metric .lbl{font-size:14px;color:var(--soft)}
+.metric .val{font:600 30px/1.1 Oswald,sans-serif;margin-top:4px}
+.metric.bad{background:var(--bad-bg);border-color:#F2C4C4}.metric.bad .val{color:var(--bad)}
+.metric.warn{background:var(--warn-bg);border-color:#EED9A8}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.muted{color:var(--soft);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 16px;cursor:pointer;min-height:44px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.acc{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:var(--wa-ink)}
+.btn.sm{padding:6px 12px;font-size:14px;min-height:38px}
+.btn.big{display:flex;width:100%;font-size:18px;padding:14px;margin:2px 0 14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;padding:0;color:var(--wood);font-weight:700;text-decoration:underline;cursor:pointer;font-size:inherit}
+input,select,textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;width:100%;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(226,163,58,.45);border-color:var(--amber)}
+label{display:block;font-size:14px;color:var(--soft);margin:12px 0 4px;font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600;background:#FBF8F3}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.scroll{overflow-x:auto;border-radius:var(--r)}
+.tag{display:inline-block;font-size:13px;font-weight:700;line-height:1.2;padding:4px 9px;border-radius:999px;background:#EDE3D6;color:var(--soft);white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.warn{background:var(--warn-bg);color:var(--warn)}.tag.bad{background:var(--bad-bg);color:var(--bad)}.tag.acc{background:var(--amber-bg);color:var(--wood)}
+.list .item,.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.pcard{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.pcard:hover{border-color:var(--amber)}
+.alert{background:var(--warn-bg);color:var(--warn);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
+.empty{padding:24px;text-align:center;color:var(--soft)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;font-size:14px;font-weight:700}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bolt{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--amber);color:var(--ink);flex:none}
+.bolt svg{width:15px;height:15px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ok);white-space:nowrap}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--ok);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hint{background:var(--amber-bg);border:1px dashed var(--amber);border-radius:var(--r);padding:12px 14px;margin:12px 0;font-size:15px}
+/* Nuevo pedido */
+.res{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;margin-top:6px}
+.res:empty{display:none}
+.res button{display:flex;width:100%;text-align:left;gap:10px;align-items:center;padding:10px 14px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;min-height:54px}
+.res button:last-child{border-bottom:0}
+.res button:hover,.res button:focus{background:#FFF8EC}
+.res .nm{flex:1;font-weight:600;line-height:1.3}
+.res .nm small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.ficha{display:grid;gap:4px}
+.ficha b{font-size:18px}
+.it{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.it.short{border-color:#E7C98A}
+.it.none{border-color:#EFB4B4}
+.it-name{font-weight:700;line-height:1.3}
+.x{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;cursor:pointer;flex:none}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:22px;font-weight:700;cursor:pointer}
+.qty input{width:80px;text-align:center;font-size:18px;font-weight:700;padding:8px}
+.livebox{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;background:var(--amber-bg);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:15px}
+.livebox b{font-variant-numeric:tabular-nums}
+.livebox .k{font-weight:700;color:var(--wood);display:inline-flex;align-items:center;gap:6px}
+.opts{margin-top:8px}
+.opts p{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--wood)}
+.opts label{display:flex;gap:10px;align-items:center;margin:6px 0 0;color:var(--ink);font-size:15px;font-weight:400;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.opts label:has(input:checked){border-color:var(--wood);background:#FFF6E6}
+.opts input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--wood)}
+.sum{position:sticky;bottom:10px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-top:16px;z-index:4;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.sum .t{flex:1;font-size:14px;line-height:1.35}
+.sum .t b{font-size:18px;display:block}
+.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,30%{box-shadow:0 0 0 4px var(--amber);background:#FFE9BF}100%{box-shadow:0 0 0 0 transparent}}
+/* Armado */
+.ck{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer;min-height:50px;font-size:15px}
+.ck .box{width:28px;height:28px;border-radius:7px;border:2px solid var(--soft);display:grid;place-items:center;color:transparent;font-weight:700;flex:none}
+.ck.on{background:var(--ok-bg);border-color:#BFDDB4}
+.ck.on .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.done{display:flex;gap:10px;align-items:center;padding:6px 0;font-weight:700}
+.done .ok{width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none;font-size:15px}
+.msgbox{white-space:pre-line;background:#FBF8F3;border:1px solid var(--line);border-left:5px solid var(--wood);border-radius:10px;padding:12px 14px;font-size:15px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;display:inline-flex;align-items:center;gap:6px;background:var(--amber);color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;padding:12px 18px;min-height:50px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+.fab[hidden]{display:none}
+dialog{border:none;border-radius:16px;padding:0;width:min(560px,94vw);max-height:90vh;color:var(--ink)}
+dialog::backdrop{background:rgba(34,22,15,.55)}
+dialog .hd{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+dialog .bd{padding:4px 16px 16px;overflow:auto;max-height:68vh}
+dialog .ft{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;display:none;z-index:50;width:max-content;max-width:92vw;text-align:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+footer{max-width:980px;margin:0 auto;padding:0 14px 110px;color:var(--soft);font-size:13px;line-height:1.5}
+@media (min-width:760px){ .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start} }
+@media (max-width:520px){ .who{display:none} .demo-bar{padding:6px 12px;gap:4px 10px} }
+.stk td{vertical-align:middle}
+.stk .nm{font-weight:600;line-height:1.3}
+.stk .sub{font-size:13px;color:var(--soft);margin-top:2px}
+.stk .link{font-size:13px;margin-top:4px;display:inline-block;min-height:28px}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<div class="demo-bar"><span>Demo con datos de ejemplo</span><button type="button" data-act="reset">Reiniciar</button></div>
+<header>
+  <div class="top"><h1>Distribuidora Madacilo<span class="demo-tag">DEMO</span></h1><span class="who">Hecho por Me Encargo</span></div>
+  <nav id="nav" aria-label="Secciones"></nav>
+</header>
+<main id="main"></main>
+<footer>Demo hecha por Me Encargo. Productos y precios de la tienda online madacilo.com.ar (precios minoristas). Clientes, stock, proveedores y cantidades de ejemplo. Los datos se reinician cada día.</footer>
+<a class="fab" id="fab" href="#nuevo">+ Nuevo pedido</a>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="hd"><span id="dlgT"></span><button class="btn sm" type="button" data-act="cerrar">Cerrar</button></div><div class="bd" id="dlgB"></div><div class="ft" id="dlgF"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '$ ' + Math.round(Number(n) || 0).toLocaleString('es-AR');
+const num = n => (Number(n) || 0).toLocaleString('es-AR');
+const TZ = 'America/Argentina/Buenos_Aires';
+const hoy = () => new Intl.DateTimeFormat('en-CA', {timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+const horaBA = () => Number(new Intl.DateTimeFormat('en-GB', {timeZone: TZ, hour: '2-digit', hour12: false}).format(new Date())) % 24;
+const sumar = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const dia = iso => new Date(iso + 'T12:00:00Z').getUTCDay();
+const fLarga = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('es-AR', {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'});
+const fCorta = iso => { const h = hoy(); if (iso === h) return 'hoy'; if (iso === sumar(h, 1)) return 'mañana'; if (iso === sumar(h, -1)) return 'ayer'; return new Date(iso + 'T12:00:00Z').toLocaleDateString('es-AR', {weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC'}); };
+const fDia = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('es-AR', {weekday: 'long', day: 'numeric', month: 'numeric', timeZone: 'UTC'});
+const BOLT = '<span class="bolt" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2 4 13.5h6.2L9 22l10-12.3h-6.4z"/></svg></span>';
+const plural = (n, a, b) => n === 1 ? a : b;
+
+/* ---------- datos de ejemplo ---------- */
+const KEY = 'madacilo-demo-v1';
+function seed() {
+  const H = hoy();
+  const zonas = [
+    {id: 'z1', nombre: 'Haedo y Morón', dias: [1, 3, 5]},
+    {id: 'z2', nombre: 'Ramos Mejía y San Justo', dias: [2, 4]},
+    {id: 'z3', nombre: 'Castelar e Ituzaingó', dias: [2, 5]},
+    {id: 'z4', nombre: 'CABA', dias: [3, 6]},
+    {id: 'z5', nombre: 'Retiro en el local', dias: [1, 2, 3, 4, 5, 6]}
+  ];
+  const provs = [
+    {id: 'v1', nombre: 'Distribuidor de cervezas', dias: 'lunes y jueves'},
+    {id: 'v2', nombre: 'Distribuidor de gaseosas y aguas', dias: 'martes'},
+    {id: 'v3', nombre: 'Distribuidor de aperitivos', dias: 'miércoles'},
+    {id: 'v4', nombre: 'Bodega', dias: 'viernes'},
+    {id: 'v5', nombre: 'Distribuidor de bebidas varias', dias: 'lunes'}
+  ];
+  // nombre, categoría, precio (tienda online), stock, mínimo, proveedor
+  const P = [
+    ['LATA JAPI LAGER X473', 'Cervezas', 4300, 260, 48, 'v1'],
+    ['LATA HEINEKEN 6 X 473', 'Cervezas', 20000, 40, 12, 'v1'],
+    ['LATA SCHNEIDER 6X473', 'Cervezas', 11000, 36, 12, 'v1'],
+    ['LATA IMPERIAL CERO GOLDEN 6 X 473', 'Cervezas', 9800, 14, 6, 'v1'],
+    ['LATA GAUTHER CLASICA X473', 'Cervezas', 5000, 72, 24, 'v1'],
+    ['BRANCA FERNET 1 X 750CC.', 'Aperitivos', 18900, 42, 12, 'v3'],
+    ['BRANCA FERNET X 1L', 'Aperitivos', 27000, 18, 6, 'v3'],
+    ['MINIATURA BRANCA 1X50cc', 'Aperitivos', 3400, 60, 24, 'v3'],
+    ['FERNET OTTONE 1X750', 'Aperitivos', 4600, 26, 6, 'v3'],
+    ['CAMPARI X750', 'Aperitivos', 12900, 8, 12, 'v3'],
+    ['APEROL APERITIVO 1X750', 'Aperitivos', 13000, 20, 6, 'v3'],
+    ['CYNAR 1X750', 'Aperitivos', 13600, 10, 4, 'v3'],
+    ['GANCIA 1 X 950', 'Aperitivos', 8500, 24, 6, 'v3'],
+    ['CARPANO ROSSO 1X950', 'Aperitivos', 6000, 30, 6, 'v3'],
+    ['AMARGO OBRERO 1X950', 'Aperitivos', 7300, 12, 12, 'v3'],
+    ['GASEOSA MANAOS COLA 6X2250cc', 'Gaseosas', 12600, 64, 20, 'v2'],
+    ['GASEOSA MANAOS LIMA LIMON 6X2250cc', 'Gaseosas', 12600, 30, 12, 'v2'],
+    ['CUNNINGTON COLA 6X2.25', 'Gaseosas', 12600, 22, 10, 'v2'],
+    ['COCA COLA ZERO 8X1.75 LITROS', 'Gaseosas', 33000, 10, 6, 'v2'],
+    ['SPRITE 8 X 1,75 LTS', 'Gaseosas', 33000, 9, 6, 'v2'],
+    ['AGUA CIMES S/GAS 12x600', 'Aguas', 5600, 48, 20, 'v2'],
+    ['LEVITE MANZANA 6X1500', 'Aguas', 9680, 25, 10, 'v2'],
+    ['SIFON MANAOS 6X2000', 'Aguas', 10150, 15, 6, 'v2'],
+    ['AMARGO TERMA SERRANO X1.35 L', 'Amargos', 2049, 36, 12, 'v2'],
+    ['SPEED ENERGY DRINK 1X250ml', 'Energizantes', 1800, 30, 48, 'v5'],
+    ['STA JULIA MALBEC X 187', 'Vinos', 2300, 0, 24, 'v4'],
+    ['L.H ESTATE MALBEC 1 X 750', 'Vinos', 4813, 18, 6, 'v4'],
+    ['CANDY DULCE BLANCO X 750', 'Vinos', 2900, 24, 12, 'v4'],
+    ['RON CAYMAN LIGHT (BCO)1X750', 'Destilados', 5400, 10, 4, 'v5']
+  ].map((r, i) => ({id: 'p' + (i + 1), nombre: r[0], cat: r[1], precio: r[2], stock: r[3], min: r[4], prov: r[5]}));
+  const pid = start => P.find(p => p.nombre.startsWith(start)).id;
+  const clientes = [
+    ['c1', 'Kiosco El Faro', 'Haedo', 'z1'], ['c2', 'Almacén La Esquina', 'Morón', 'z1'], ['c3', 'Bar Los Amigos', 'Ramos Mejía', 'z2'],
+    ['c4', 'Despensa Mary', 'Castelar', 'z3'], ['c5', 'Almacén Don José', 'Ituzaingó', 'z3'], ['c6', 'Kiosco Avenida', 'Haedo', 'z1'],
+    ['c7', 'Autoservicio San Martín', 'San Justo', 'z2'], ['c8', 'Bar El Tano', 'Liniers', 'z4'], ['c9', 'Vinoteca del Centro', 'Caballito', 'z4'],
+    ['c10', 'Cliente de mostrador', 'Haedo', 'z5']
+  ].map(r => ({id: r[0], nombre: r[1], loc: r[2], zona: r[3]}));
+  const precio = id => P.find(p => p.id === id).precio;
+  const it = (start, cant) => { const id = pid(start); return {pid: id, cant, precio: precio(id)}; };
+  const ped = (num, cli, estado, fecha, entrega, items, extra) => Object.assign({id: 'o' + num, num, cli, estado, fecha, entrega, items, pend: [], chk: []}, extra || {});
+  const pedidos = [
+    ped(1033, 'c8', 'entregado', sumar(H, -7), sumar(H, -6), [it('BRANCA FERNET 1', 6), it('CAMPARI', 4), it('LATA JAPI', 48)], {remito: 2041, medio: 'cc', entregado: sumar(H, -6)}),
+    ped(1036, 'c6', 'entregado', sumar(H, -2), sumar(H, -1), [it('LATA JAPI', 24), it('GASEOSA MANAOS COLA', 5)], {remito: 2046, medio: 'cc', entregado: sumar(H, -1)}),
+    ped(1037, 'c9', 'entregado', sumar(H, -3), sumar(H, -2), [it('L.H ESTATE', 12), it('CANDY DULCE', 12), it('STA JULIA', 24)], {remito: 2045, medio: 'transferencia', entregado: sumar(H, -2)}),
+    ped(1038, 'c2', 'en_camino', sumar(H, -1), H, [it('LATA JAPI', 48), it('BRANCA FERNET 1', 6), it('AGUA CIMES', 10)], {chk: [0, 1, 2]}),
+    ped(1039, 'c3', 'armado', sumar(H, -1), H, [it('LATA HEINEKEN', 10), it('CAMPARI', 4), it('SPRITE', 3)], {chk: [0, 1, 2], pend: [{pid: pid('STA JULIA'), cant: 12}]}),
+    ped(1040, 'c4', 'confirmado', H, H, [it('GASEOSA MANAOS COLA', 10), it('LEVITE MANZANA', 6), it('SPEED', 24)]),
+    ped(1041, 'c5', 'confirmado', H, sumar(H, 1), [it('BRANCA FERNET X 1L', 6), it('CARPANO ROSSO', 6), it('GANCIA', 6)])
+  ];
+  const tot = o => o.items.reduce((a, i) => a + i.cant * i.precio, 0);
+  const pagos = [
+    {cli: 'c9', fecha: sumar(H, -2), monto: tot(pedidos[2]), medio: 'transferencia'},
+    {cli: 'c8', fecha: sumar(H, -3), monto: 150000, medio: 'efectivo'}
+  ];
+  const compras = [
+    {id: 'k1', prov: 'v1', fecha: sumar(H, -4), llega: sumar(H, -3), estado: 'recibida', recibida: sumar(H, -3), items: [{pid: pid('LATA JAPI'), cant: 120}, {pid: pid('LATA GAUTHER'), cant: 48}]},
+    {id: 'k2', prov: 'v4', fecha: sumar(H, -2), llega: H, estado: 'pedida', items: [{pid: pid('STA JULIA'), cant: 48}, {pid: pid('L.H ESTATE'), cant: 12}]}
+  ];
+  const movs = [
+    {fecha: sumar(H, -1), pid: pid('LATA JAPI'), cant: -24, motivo: 'Entrega pedido 1036'},
+    {fecha: sumar(H, -1), pid: pid('GASEOSA MANAOS COLA'), cant: -5, motivo: 'Entrega pedido 1036'},
+    {fecha: sumar(H, -2), pid: pid('STA JULIA'), cant: -24, motivo: 'Entrega pedido 1037'},
+    {fecha: sumar(H, -3), pid: pid('LATA JAPI'), cant: 120, motivo: 'Compra recibida · Distribuidor de cervezas'},
+    {fecha: sumar(H, -3), pid: pid('LATA GAUTHER'), cant: 48, motivo: 'Compra recibida · Distribuidor de cervezas'}
+  ];
+  return {seedDay: H, nextNum: 1042, nextRemito: 2047, nextId: 100, zonas, provs, prods: P, clientes, pedidos, pagos, compras, movs, draft: null, welcomed: false};
+}
+
+let S;
+function load() {
+  try { const raw = localStorage.getItem(KEY); if (raw) { const s = JSON.parse(raw); if (s && s.seedDay === hoy()) return s; } } catch (e) {}
+  return seed();
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+S = load(); save();
+
+/* ---------- cálculos ---------- */
+const prod = id => S.prods.find(p => p.id === id);
+const cli = id => S.clientes.find(c => c.id === id);
+const zona = id => S.zonas.find(z => z.id === id);
+const prov = id => S.provs.find(v => v.id === id);
+const ACTIVOS = ['confirmado', 'armado', 'en_camino'];
+const prometido = pid => S.pedidos.filter(o => ACTIVOS.includes(o.estado)).reduce((a, o) => a + o.items.filter(i => i.pid === pid).reduce((b, i) => b + i.cant, 0), 0);
+const disponible = pid => prod(pid).stock - prometido(pid);
+const pendientesDe = pid => S.pedidos.reduce((a, o) => a + (o.pend || []).filter(x => x.pid === pid).reduce((b, x) => b + x.cant, 0), 0);
+const enCamino = pid => S.compras.filter(k => k.estado === 'pedida').reduce((a, k) => a + k.items.filter(i => i.pid === pid).reduce((b, i) => b + i.cant, 0), 0);
+const compraEnCamino = pid => S.compras.find(k => k.estado === 'pedida' && k.items.some(i => i.pid === pid));
+const totalPed = o => o.items.reduce((a, i) => a + i.cant * i.precio, 0);
+const unidades = o => o.items.reduce((a, i) => a + i.cant, 0);
+const saldo = cid => S.pedidos.filter(o => o.cli === cid && o.estado === 'entregado').reduce((a, o) => a + totalPed(o), 0) - S.pagos.filter(p => p.cli === cid).reduce((a, p) => a + p.monto, 0);
+function proximaEntrega(zid) {
+  const z = zona(zid); let d = horaBA() < 12 ? hoy() : sumar(hoy(), 1);
+  for (let k = 0; k < 14; k++) { if (dia(d) !== 0 && z.dias.includes(dia(d))) return d; d = sumar(d, 1); }
+  return d;
+}
+function fechasZona(zid, n) { const out = []; let d = proximaEntrega(zid); const z = zona(zid); for (let k = 0; k < 21 && out.length < n; k++) { if (dia(d) !== 0 && z.dias.includes(dia(d))) out.push(d); d = sumar(d, 1); } return out; }
+function sugerido(p) {
+  const falta = prometido(p.id) + pendientesDe(p.id) + p.min - p.stock - enCamino(p.id);
+  if (falta <= 0) return 0;
+  const lote = p.min >= 24 ? 24 : (p.min >= 12 ? 12 : 6);
+  return Math.ceil(falta / lote) * lote;
+}
+function estadoStock(p) {
+  const d = disponible(p.id);
+  if (d < 0) return ['bad', 'Faltan ' + num(-d)];
+  if (d === 0) return ['bad', 'Sin stock'];
+  if (d < p.min) return ['warn', 'Bajo mínimo'];
+  return ['ok', 'OK'];
+}
+const EST = {confirmado: ['warn', 'Para armar'], armado: ['acc', 'Armado'], en_camino: ['acc', 'En camino'], entregado: ['ok', 'Entregado'], cancelado: ['bad', 'Cancelado']};
+const tagEst = e => `<span class="tag ${EST[e][0]}">${EST[e][1]}</span>`;
+const MEDIO = {cc: 'Cuenta corriente', efectivo: 'Efectivo', transferencia: 'Transferencia'};
+
+function avisos() {
+  const L = [], H = hoy();
+  S.pedidos.filter(o => o.estado === 'confirmado' && o.entrega <= H).length && (() => {
+    const c = S.pedidos.filter(o => o.estado === 'confirmado' && o.entrega <= H);
+    L.push({nivel: 'alta', titulo: `Armar ${c.length} ${plural(c.length, 'pedido', 'pedidos')} para el reparto de hoy`, detalle: c.map(o => cli(o.cli).nombre).join(' · '), btn: ['Ir a Armado', '#armado']});
+  })();
+  S.pedidos.forEach(o => {
+    const listos = (o.pend || []).filter(x => disponible(x.pid) >= x.cant);
+    const esperan = (o.pend || []).filter(x => disponible(x.pid) < x.cant);
+    if (listos.length) L.push({nivel: 'alta', titulo: `Ya podés mandarle a ${cli(o.cli).nombre} lo que quedó pendiente`, detalle: listos.map(x => `${x.cant} ${prod(x.pid).nombre}`).join(' · ') + ` (del pedido ${o.num})`, act: {a: 'pend-pedido', o: o.id, t: 'Armar pedido con los pendientes'}});
+    esperan.forEach(x => { const k = compraEnCamino(x.pid); L.push({nivel: 'info', titulo: `${cli(o.cli).nombre} espera ${x.cant} ${prod(x.pid).nombre}`, detalle: k ? `Hay ${enCamino(x.pid)} en camino: llegan ${fCorta(k.llega)} con la compra de ${prov(k.prov).nombre}.` : 'Todavía no hay una compra pedida.'}); });
+  });
+  S.compras.filter(k => k.estado === 'pedida' && k.llega <= H).forEach(k => L.push({nivel: 'media', titulo: `Hoy llega la compra de ${prov(k.prov).nombre}`, detalle: k.items.map(i => `${i.cant} ${prod(i.pid).nombre}`).join(' · '), btn: ['Cargar la llegada', '#compras']}));
+  const bajos = S.prods.filter(p => sugerido(p) > 0);
+  if (bajos.length) L.push({nivel: 'media', titulo: `${bajos.length} ${plural(bajos.length, 'producto para reponer', 'productos para reponer')}`, detalle: bajos.slice(0, 4).map(p => p.nombre).join(' · ') + (bajos.length > 4 ? ' …' : ''), btn: ['Ver compra sugerida', '#compras']});
+  S.clientes.filter(c => saldo(c.id) > 150000).forEach(c => L.push({nivel: 'media', titulo: `${c.nombre} debe ${money(saldo(c.id))}`, detalle: 'Cuenta corriente', btn: ['Ir a Cobros', '#cobros']}));
+  return L;
+}
+
+/* ---------- interfaz general ---------- */
+const SECC = [['inicio', 'Inicio'], ['avisos', 'Avisos'], ['pedidos', 'Pedidos'], ['armado', 'Armado'], ['reparto', 'Reparto'], ['stock', 'Stock'], ['compras', 'Compras'], ['cobros', 'Cobros'], ['clientes', 'Clientes'], ['productos', 'Productos'], ['proveedores', 'Proveedores']];
+const dlg = $('#dlg');
+function toast(m, ms) { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = 'none', ms || 3200); }
+function modal(title, body, actions) {
+  $('#dlgT').textContent = title; $('#dlgB').innerHTML = body;
+  const f = $('#dlgF'); f.innerHTML = '';
+  (actions || []).forEach(([t, fn, cls]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + (cls || ''); b.textContent = t; b.onclick = fn; f.appendChild(b); });
+  if (!dlg.open) dlg.showModal();
+}
+async function copiar(txt, okMsg) {
+  try { await navigator.clipboard.writeText(txt); toast(okMsg || 'Copiado'); }
+  catch (e) { modal('Copiá el mensaje', `<textarea style="height:200px">${esc(txt)}</textarea>`, []); setTimeout(() => { const ta = $('#dlgB textarea'); ta && ta.select(); }, 50); }
+}
+const waLink = txt => 'https://wa.me/?text=' + encodeURIComponent(txt);
+function seccionActual() { return (location.hash.slice(1) || 'inicio').split('?')[0]; }
+function navHTML(k) {
+  const nav = {nuevo: 'pedidos', listo: 'pedidos'}[k] || k;
+  const nAv = avisos().filter(a => a.nivel !== 'info').length;
+  const nArm = S.pedidos.filter(o => o.estado === 'confirmado').length;
+  return SECC.map(([id, t]) => `<a href="#${id}" class="${id === nav ? 'on' : ''}">${t}${id === 'avisos' && nAv ? `<span class="n">${nAv}</span>` : ''}${id === 'armado' && nArm ? `<span class="n">${nArm}</span>` : ''}</a>`).join('');
+}
+function render(opts) {
+  const k = seccionActual();
+  $('#nav').innerHTML = navHTML(k);
+  const on = $('#nav a.on'); if (on && opts && opts.top) on.scrollIntoView({block: 'nearest', inline: 'center'});
+  $('#fab').hidden = (k === 'nuevo' || k === 'listo');
+  const m = $('#main');
+  (V[k] || V.inicio)(m);
+  if (opts && opts.top) window.scrollTo(0, 0);
+}
+
+/* ---------- vistas ---------- */
+const V = {};
+
+V.inicio = m => {
+  const H = hoy();
+  const hoyPeds = S.pedidos.filter(o => o.entrega === H && o.estado !== 'cancelado');
+  const paraArmar = S.pedidos.filter(o => o.estado === 'confirmado');
+  const enReparto = S.pedidos.filter(o => ['armado', 'en_camino'].includes(o.estado));
+  const bajos = S.prods.filter(p => disponible(p.id) < p.min);
+  const porCobrar = S.clientes.reduce((a, c) => a + Math.max(0, saldo(c.id)), 0);
+  const zonasHoy = [...new Set(hoyPeds.map(o => cli(o.cli).zona))].map(z => zona(z).nombre);
+  const tareas = avisos().filter(a => a.nivel !== 'info').slice(0, 5);
+  m.innerHTML = `
+  <h2 class="cap">${fLarga(H)}</h2>
+  <p class="muted" style="margin-top:-6px">${zonasHoy.length ? 'Reparto de hoy: ' + esc(zonasHoy.join(', ')) : 'Hoy no hay reparto'}</p>
+  <a class="btn pri big" href="#nuevo">+ Cargar un pedido</a>
+  ${tareas.length ? `<div class="card" style="margin-bottom:12px"><b>Para hacer hoy</b><ul style="margin:6px 0 0;padding-left:20px">${tareas.map(t => `<li>${esc(t.titulo)}</li>`).join('')}</ul><a class="btn sm" href="#avisos" style="margin-top:10px">Ver avisos</a></div>` : ''}
+  <div class="grid">
+    <a class="card metric" href="#reparto"><div class="lbl">Pedidos para hoy</div><div class="val">${hoyPeds.length}</div></a>
+    <a class="card metric ${paraArmar.length ? 'warn' : ''}" href="#armado"><div class="lbl">Para armar</div><div class="val">${paraArmar.length}</div></a>
+    <a class="card metric" href="#reparto"><div class="lbl">En reparto</div><div class="val">${enReparto.length}</div></a>
+    <a class="card metric ${bajos.length ? 'bad' : ''}" href="#stock"><div class="lbl">Productos bajo el mínimo</div><div class="val">${bajos.length}</div></a>
+    <a class="card metric" href="#cobros"><div class="lbl">Por cobrar</div><div class="val">${money(porCobrar)}</div></a>
+  </div>
+  <h3>Va a faltar o está bajo el mínimo</h3>
+  ${bajos.length ? `<div class="scroll"><table><tr><th>Producto</th><th class="n">Disponible</th><th class="n">Mínimo</th><th class="n">En camino</th></tr>${bajos.map(p => `<tr><td>${esc(p.nombre)}</td><td class="n" style="color:var(--bad);font-weight:700">${num(disponible(p.id))}</td><td class="n">${num(p.min)}</td><td class="n">${enCamino(p.id) ? num(enCamino(p.id)) : '—'}</td></tr>`).join('')}</table></div><p><a class="btn sm" href="#compras">Ver compra sugerida</a></p>` : '<p class="muted">Todo por encima del mínimo.</p>'}
+  <h3>Reparto de hoy · ${hoyPeds.length} ${plural(hoyPeds.length, 'pedido', 'pedidos')}</h3>
+  ${hoyPeds.length ? `<div class="scroll"><table><tr><th>Cliente</th><th>Zona</th><th>Estado</th></tr>${hoyPeds.map(o => `<tr><td>${o.num} · ${esc(cli(o.cli).nombre)}</td><td>${esc(zona(cli(o.cli).zona).nombre)}</td><td>${tagEst(o.estado)}</td></tr>`).join('')}</table></div><p><a class="btn sm" href="#reparto">Ir a la hoja de reparto</a></p>` : '<p class="muted">No hay pedidos para entregar hoy.</p>'}`;
+};
+
+V.avisos = m => {
+  const L = avisos(); const lv = {alta: ['bad', 'Urgente'], media: ['warn', 'Para hoy'], info: ['', 'Para saber']};
+  m.innerHTML = `<h2>Avisos</h2><p class="muted" style="margin-top:-6px">Los arma el sistema solo, mirando pedidos, stock, compras y cobros.</p>
+  ${L.length ? L.map(a => `<div class="item"><div class="row" style="align-items:flex-start"><b class="sp">${BOLT} ${esc(a.titulo)}</b><span class="tag ${lv[a.nivel][0]}">${lv[a.nivel][1]}</span></div><div class="muted" style="margin-top:4px">${esc(a.detalle)}</div>${a.btn ? `<a class="btn sm" href="${a.btn[1]}" style="margin-top:10px">${a.btn[0]}</a>` : ''}${a.act ? `<button type="button" class="btn sm pri" data-act="${a.act.a}" data-o="${a.act.o}" style="margin-top:10px">${a.act.t}</button>` : ''}</div>`).join('') : '<div class="empty">No hay avisos. Está todo al día.</div>'}`;
+};
+
+let filtroPed = 'activos';
+V.pedidos = m => {
+  const F = {activos: o => ACTIVOS.includes(o.estado), hoy: o => o.entrega === hoy() && o.estado !== 'cancelado', entregados: o => o.estado === 'entregado', todos: () => true};
+  const N = {activos: 'En curso', hoy: 'Para hoy', entregados: 'Entregados', todos: 'Todos'};
+  const L = S.pedidos.filter(F[filtroPed]).sort((a, b) => b.num - a.num);
+  m.innerHTML = `<div class="row"><h2 class="sp">Pedidos</h2><a class="btn pri" href="#nuevo">+ Nuevo pedido</a></div>
+  <div class="chips">${Object.keys(F).map(k => `<button type="button" class="chip ${k === filtroPed ? 'on' : ''}" data-act="filtro" data-f="${k}">${N[k]}</button>`).join('')}</div>
+  ${L.length ? L.map(o => { const c = cli(o.cli); return `<button type="button" class="item pcard" data-act="ver-pedido" data-o="${o.id}"><div class="row"><b class="sp">${o.num} · ${esc(c.nombre)}</b>${tagEst(o.estado)}</div><div class="muted">${esc(zona(c.zona).nombre)} · entrega ${fCorta(o.entrega)} · ${o.items.length} ${plural(o.items.length, 'producto', 'productos')} · ${money(totalPed(o))}</div>${o.pend && o.pend.length ? `<div class="muted" style="color:var(--warn);font-weight:600">Pendiente: ${esc(o.pend.map(x => x.cant + ' ' + prod(x.pid).nombre).join(', '))}</div>` : ''}</button>`; }).join('') : '<div class="empty">No hay pedidos en esta lista.</div>'}`;
+};
+
+function mensajePedido(o) {
+  const c = cli(o.cli), z = zona(c.zona);
+  const lineas = o.items.map(i => `${i.cant} ${prod(i.pid).nombre}`);
+  let t = `¡Hola! Te confirmo el pedido ${o.num}:\n${lineas.join('\n')}`;
+  if (o.pend && o.pend.length) t += `\nQuedan pendientes: ${o.pend.map(x => `${x.cant} ${prod(x.pid).nombre}`).join(', ')}. Te aviso cuando lleguen.`;
+  t += z.id === 'z5' ? `\nLo podés retirar ${fCorta(o.entrega) === 'hoy' ? 'hoy' : 'el ' + fLarga(o.entrega)}.` : `\nSale en el reparto del ${fLarga(o.entrega)}.`;
+  t += `\nTotal: ${money(totalPed(o))}`;
+  return t;
+}
+function verPedido(o) {
+  const c = cli(o.cli);
+  const pasos = ['confirmado', 'armado', 'en_camino', 'entregado'];
+  const idx = pasos.indexOf(o.estado);
+  const acts = [];
+  if (o.estado === 'entregado') acts.push(['Ver remito', () => verRemito(o)]);
+  if (o.estado === 'confirmado') acts.push(['Cancelar pedido', () => { if (!confirm('¿Cancelar el pedido ' + o.num + '? El stock reservado se libera.')) return; o.estado = 'cancelado'; save(); dlg.close(); toast('Pedido cancelado: el stock volvió a quedar disponible'); render(); }]);
+  acts.push(['Mensaje para el cliente', () => verMensaje(o), 'wa']);
+  modal(`Pedido ${o.num} · ${c.nombre}`, `
+    <p class="muted">${esc(zona(c.zona).nombre)} · cargado ${fCorta(o.fecha)} · entrega ${fCorta(o.entrega)}</p>
+    <div class="row" style="margin:8px 0">${o.estado === 'cancelado' ? tagEst('cancelado') : pasos.map((p, i) => `<span class="tag ${i <= idx ? 'ok' : ''}">${i <= idx ? '✓ ' : ''}${EST[p][1]}</span>`).join('')}</div>
+    <div class="scroll"><table><tr><th>Producto</th><th class="n">Cant.</th><th class="n">Subtotal</th></tr>${o.items.map(i => `<tr><td>${esc(prod(i.pid).nombre)}</td><td class="n">${num(i.cant)}</td><td class="n">${money(i.cant * i.precio)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="n"><b>${num(unidades(o))}</b></td><td class="n"><b>${money(totalPed(o))}</b></td></tr></table></div>
+    ${o.pend && o.pend.length ? `<p class="alert" style="margin-top:12px">Pendiente: ${esc(o.pend.map(x => x.cant + ' ' + prod(x.pid).nombre).join(', '))}</p>` : ''}
+    ${o.estado === 'entregado' ? `<p class="muted">Entregado ${fCorta(o.entregado)} · ${MEDIO[o.medio]} · remito N° ${o.remito}</p>` : ''}`, acts);
+}
+function verMensaje(o) {
+  const t = mensajePedido(o);
+  modal('Mensaje para ' + cli(o.cli).nombre, `<p class="muted">Lo escribe el sistema. Ustedes lo mandan desde su WhatsApp de siempre.</p><div class="msgbox">${esc(t)}</div>`,
+    [['Copiar', () => copiar(t, 'Mensaje copiado: pegalo en el chat del cliente')], ['Abrir WhatsApp', () => window.open(waLink(t), '_blank', 'noopener'), 'wa']]);
+}
+function remitoHTML(o) {
+  const c = cli(o.cli);
+  return `<div style="font-family:system-ui,sans-serif"><h2 style="margin:0">Distribuidora Madacilo</h2><p style="margin:2px 0 12px">Remito N° ${o.remito} · ${fLarga(o.entregado)}</p><p><b>${esc(c.nombre)}</b> · ${esc(c.loc)}</p>
+  <table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;border-bottom:1px solid #999;padding:6px">Producto</th><th style="text-align:right;border-bottom:1px solid #999;padding:6px">Cant.</th><th style="text-align:right;border-bottom:1px solid #999;padding:6px">Precio</th><th style="text-align:right;border-bottom:1px solid #999;padding:6px">Subtotal</th></tr>
+  ${o.items.map(i => `<tr><td style="padding:6px;border-bottom:1px solid #ddd">${esc(prod(i.pid).nombre)}</td><td style="padding:6px;text-align:right;border-bottom:1px solid #ddd">${num(i.cant)}</td><td style="padding:6px;text-align:right;border-bottom:1px solid #ddd">${money(i.precio)}</td><td style="padding:6px;text-align:right;border-bottom:1px solid #ddd">${money(i.cant * i.precio)}</td></tr>`).join('')}
+  </table><p style="text-align:right;font-size:18px"><b>Total ${money(totalPed(o))}</b></p><p>Forma de pago: ${MEDIO[o.medio]}</p><p style="color:#777;font-size:12px">Remito de la demo, con datos de ejemplo.</p></div>`;
+}
+function verRemito(o) {
+  modal('Remito N° ' + o.remito, remitoHTML(o), [['Imprimir', () => { const w = window.open('', '_blank'); if (!w) return toast('Permití las ventanas emergentes para imprimir'); w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Remito ${o.remito}</title><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:16px">${remitoHTML(o)}<script>setTimeout(()=>print(),300)<\/script></body></html>`); w.document.close(); }, 'pri']]);
+}
+
+/* ---------- nuevo pedido: stock en vivo ---------- */
+function draft() { if (!S.draft) S.draft = {cli: null, entrega: null, items: [], cq: ''}; return S.draft; }
+function itemCalc(i) {
+  const p = prod(i.pid), hay = p.stock, prom = prometido(p.id), disp = hay - prom, queda = disp - i.cant;
+  let cls = '', tag = ['ok', 'Alcanza'];
+  if (queda < 0) { if (disp <= 0) { cls = 'none'; tag = ['bad', 'Sin stock']; } else { cls = 'short'; tag = ['warn', 'Faltan ' + num(-queda)]; } }
+  return {p, hay, prom, disp, queda, cls, tag};
+}
+function opcionesHTML(k, i, c) {
+  const falta = -c.queda;
+  const alts = S.prods.filter(x => x.cat === c.p.cat && x.id !== c.p.id && disponible(x.id) >= falta).sort((a, b) => disponible(b.id) - disponible(a.id)).slice(0, 2);
+  const k2 = compraEnCamino(c.p.id);
+  const op = i.op || 'pend';
+  const r = (v, t) => `<label><input type="radio" name="op-${k}" value="${v}" ${op === v ? 'checked' : ''}> <span>${t}</span></label>`;
+  return `<div class="opts"><p>${BOLT} El sistema propone</p>
+    ${r('pend', c.disp > 0 ? `Mandar ${num(c.disp)} y dejar ${num(falta)} pendientes` : `Dejar los ${num(i.cant)} pendientes hasta que llegue`)}
+    ${alts.map(x => r('swap:' + x.id, `Cambiar ${num(falta)} por ${esc(x.nombre)} · hay ${num(disponible(x.id))}`)).join('')}
+    ${r('solo', c.disp > 0 ? `Mandar solo ${num(c.disp)}, sin dejar pendiente` : 'Sacarlo del pedido')}
+    ${k2 ? `<div class="muted" style="margin-top:6px">Hay ${num(enCamino(c.p.id))} en camino: llegan ${fCorta(k2.llega)} con la compra de ${esc(prov(k2.prov).nombre)}.</div>` : ''}</div>`;
+}
+function dynHTML(k) {
+  const i = draft().items[k], c = itemCalc(i);
+  return `<div class="livebox"><span class="k">${BOLT} Stock en vivo</span><span>Hay <b>${num(c.hay)}</b></span><span>Ya prometido <b>${num(c.prom)}</b></span><span>Disponible <b>${num(c.disp)}</b></span></div>
+    <div class="row" style="margin-top:8px"><span class="muted sp">Después de este pedido quedan <b style="color:${c.queda < 0 ? 'var(--bad)' : 'var(--ink)'}">${num(c.queda)}</b> · ${money(c.p.precio)} c/u</span><span class="tag ${c.tag[0]}">${c.tag[1]}</span></div>
+    ${c.queda < 0 ? opcionesHTML(k, i, c) : ''}`;
+}
+function itemHTML(i, k) {
+  const c = itemCalc(i);
+  return `<div class="it ${c.cls}" data-k="${k}" data-pid="${i.pid}">
+    <div class="row" style="align-items:flex-start"><div class="it-name sp">${esc(c.p.nombre)}</div><button type="button" class="x" data-act="quitar" data-k="${k}" aria-label="Quitar ${esc(c.p.nombre)}">×</button></div>
+    <div class="row" style="margin-top:8px"><div class="qty"><button type="button" data-act="menos" data-k="${k}" aria-label="Uno menos">−</button><input class="cant" data-k="${k}" type="number" inputmode="numeric" min="0" step="1" value="${i.cant}" aria-label="Cantidad de ${esc(c.p.nombre)}"><button type="button" data-act="mas" data-k="${k}" aria-label="Uno más">+</button></div><span class="muted">${esc(c.p.cat)}</span></div>
+    <div class="dyn">${dynHTML(k)}</div></div>`;
+}
+function resumen() {
+  const d = draft(); let u = 0, t = 0, pend = 0;
+  d.items.forEach(i => { const c = itemCalc(i); let manda = i.cant; if (c.queda < 0) { const op = i.op || 'pend'; manda = Math.max(0, c.disp); if (op === 'pend') pend += i.cant - manda; if (op.startsWith('swap:')) { const x = prod(op.slice(5)); u += i.cant - manda; t += (i.cant - manda) * x.precio; } } u += manda; t += manda * c.p.precio; });
+  return {u, t, pend};
+}
+function sumHTML() {
+  const d = draft(), r = resumen();
+  const ok = d.cli && d.items.some(i => i.cant > 0);
+  return `<div class="t"><b>${money(r.t)}</b>${d.items.length} ${plural(d.items.length, 'producto', 'productos')} · ${num(r.u)} unidades${r.pend ? ` · ${num(r.pend)} pendientes` : ''}</div><button type="button" class="btn acc" data-act="confirmar" ${ok ? '' : 'disabled'}>Confirmar pedido</button>`;
+}
+function fichaHTML() {
+  const d = draft(), c = cli(d.cli), z = zona(c.zona), s = saldo(c.id);
+  const ult = S.pedidos.filter(o => o.cli === c.id && o.estado !== 'cancelado').sort((a, b) => b.num - a.num)[0];
+  const fechas = fechasZona(c.zona, 4);
+  if (!d.entrega || !fechas.includes(d.entrega)) d.entrega = fechas[0];
+  return `<div class="ficha"><div class="row"><b class="sp">${esc(c.nombre)}</b><button type="button" class="btn sm" data-act="cambiar-cli">Cambiar</button></div>
+    <div class="muted">${esc(c.loc)} · ${esc(z.nombre)}</div>
+    <div class="row" style="margin-top:4px">${BOLT}<span class="muted">Lo completa el sistema:</span>${s > 0 ? `<span class="tag warn">Debe ${money(s)}</span>` : '<span class="tag ok">Cuenta al día</span>'}${ult ? `<span class="tag">Último pedido: ${fCorta(ult.fecha)}</span>` : ''}</div>
+    <label for="fent">${z.id === 'z5' ? 'Retira' : 'Entrega'}</label><select id="fent">${fechas.map(f => `<option value="${f}" ${f === d.entrega ? 'selected' : ''}>${z.id === 'z5' ? 'Retira ' : 'Reparto '}${['hoy', 'mañana'].includes(fCorta(f)) ? fCorta(f) + ' · ' + fDia(f) : fDia(f)}</option>`).join('')}</select>
+    ${ult ? `<button type="button" class="btn sm" data-act="repetir" data-o="${ult.id}" style="margin-top:10px">Repetir el último pedido (${ult.items.length} ${plural(ult.items.length, 'producto', 'productos')})</button>` : ''}</div>`;
+}
+function cliRes(q) {
+  q = q.trim().toLowerCase(); if (!q) return '';
+  const L = S.clientes.filter(c => (c.nombre + ' ' + c.loc).toLowerCase().includes(q)).slice(0, 6);
+  return L.length ? L.map(c => `<button type="button" data-act="elegir-cli" data-c="${c.id}"><span class="nm">${esc(c.nombre)}<small>${esc(c.loc)} · ${esc(zona(c.zona).nombre)}</small></span></button>`).join('') : `<button type="button" data-act="nuevo-cli" data-n="${esc(q)}"><span class="nm">+ Crear el cliente “${esc(q)}”</span></button>`;
+}
+function prodRes(q) {
+  q = q.trim().toLowerCase(); if (!q) return '';
+  const words = q.split(/\s+/);
+  const L = S.prods.filter(p => words.every(w => (p.nombre + ' ' + p.cat).toLowerCase().includes(w))).slice(0, 7);
+  return L.length ? L.map(p => { const d = disponible(p.id); const t = d <= 0 ? 'bad' : d < p.min ? 'warn' : 'ok'; return `<button type="button" data-act="agregar" data-p="${p.id}"><span class="nm">${esc(p.nombre)}<small>${esc(p.cat)} · ${money(p.precio)}</small></span><span class="tag ${t}">${d <= 0 ? 'Sin stock' : 'Disponible ' + num(d)}</span></button>`; }).join('') : '<div class="empty">No encontramos ese producto.</div>';
+}
+V.nuevo = m => {
+  const d = draft();
+  m.innerHTML = `<div class="row"><h2 class="sp">Nuevo pedido</h2><span class="live"><i></i>Stock en vivo</span></div>
+  <div class="two">
+    <div class="card">${d.cli ? fichaHTML() : `<label for="cq" style="margin-top:0">Cliente</label><input id="cq" placeholder="Escribí el nombre: Faro, Esquina, Tano…" autocomplete="off" value="${esc(d.cq)}"><div class="res" id="cres">${cliRes(d.cq)}</div>`}</div>
+    <div class="card"><label for="pq" style="margin-top:0">Agregar producto</label><input id="pq" placeholder="Escribí: fernet, japi, manaos…" autocomplete="off"><div class="res" id="pres"></div>
+      <p class="muted" style="margin:8px 0 0">Mientras escribís, cada producto muestra cuánto hay disponible.</p></div>
+  </div>
+  <div id="items">${d.items.map(itemHTML).join('')}</div>
+  ${d.items.length ? '' : '<div class="empty" id="vacio">Todavía no agregaste productos.</div>'}
+  <div class="hint">${BOLT} <b>Probá el stock en vivo:</b> con un producto cargado, <button type="button" class="link" data-act="simular">simulá que otro vendedor confirma un pedido</button> y mirá cómo cambia el disponible sin recargar.</div>
+  <div class="sum" id="sum">${sumHTML()}</div>`;
+};
+function refreshItem(k) {
+  const el = document.querySelector(`.it[data-k="${k}"]`); if (!el) return;
+  const c = itemCalc(draft().items[k]); el.className = 'it ' + c.cls; el.querySelector('.dyn').innerHTML = dynHTML(k);
+}
+function refreshItems() { const box = $('#items'); if (!box) return; box.innerHTML = draft().items.map(itemHTML).join(''); const v = $('#vacio'); if (v) v.remove(); }
+function refreshSum() { const s = $('#sum'); if (s) s.innerHTML = sumHTML(); }
+function confirmarPedido() {
+  const d = draft(); if (!d.cli) return toast('Elegí el cliente');
+  const items = [], pend = [];
+  const add = (pid, cant) => { if (cant <= 0) return; const e = items.find(x => x.pid === pid); if (e) e.cant += cant; else items.push({pid, cant, precio: prod(pid).precio}); };
+  d.items.forEach(i => {
+    if (i.cant <= 0) return; const c = itemCalc(i);
+    if (c.queda >= 0) return add(i.pid, i.cant);
+    const manda = Math.max(0, c.disp), falta = i.cant - manda, op = i.op || 'pend';
+    add(i.pid, manda);
+    if (op === 'pend') pend.push({pid: i.pid, cant: falta});
+    else if (op.startsWith('swap:')) add(op.slice(5), falta);
+  });
+  if (!items.length && !pend.length) return toast('El pedido no tiene productos');
+  const o = {id: 'o' + S.nextNum, num: S.nextNum++, cli: d.cli, estado: 'confirmado', fecha: hoy(), entrega: d.entrega || proximaEntrega(cli(d.cli).zona), items, pend, chk: []};
+  if (!items.length) o.estado = 'confirmado';
+  S.pedidos.push(o); S.draft = null; save();
+  location.hash = '#listo?' + o.id;
+}
+V.listo = m => {
+  const id = (location.hash.split('?')[1] || ''); const o = S.pedidos.find(x => x.id === id);
+  if (!o) { m.innerHTML = '<div class="empty">No encontramos ese pedido.</div>'; return; }
+  const t = mensajePedido(o);
+  m.innerHTML = `<div class="row"><h2 class="sp">Pedido ${o.num} confirmado</h2><span class="tag ok">Confirmado</span></div>
+  <div class="two">
+  <div class="card" style="background:var(--amber-bg);border:2px solid var(--amber)">
+    <p style="margin:0 0 6px;font-weight:700;color:var(--wood)">${BOLT} Hecho por el sistema</p>
+    <div class="done"><span class="ok">✓</span>${num(unidades(o))} unidades reservadas: los demás ya ven el stock actualizado</div>
+    <div class="done"><span class="ok">✓</span>El pedido ya está en Armado para el ${zona(cli(o.cli).zona).id === 'z5' ? 'retiro' : 'reparto'} ${fCorta(o.entrega) === 'hoy' ? 'de hoy' : 'del ' + fLarga(o.entrega)}</div>
+    ${o.pend.length ? `<div class="done"><span class="ok">✓</span>Pendientes anotados: te avisa cuando llegue la mercadería</div>` : ''}
+    <div class="done"><span class="ok">✓</span>Mensaje para el cliente escrito</div>
+  </div>
+  <div class="card"><b>Mensaje para ${esc(cli(o.cli).nombre)}</b><div class="msgbox" style="margin-top:8px">${esc(t)}</div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn" data-act="copiar-msg" data-o="${o.id}">Copiar</button><a class="btn wa" href="${waLink(t)}" target="_blank" rel="noopener">Abrir WhatsApp</a></div>
+    <p class="muted" style="margin:8px 0 0">El WhatsApp sigue siendo de ustedes: el sistema solo deja el mensaje escrito.</p></div>
+  </div>
+  <div class="row" style="margin-top:14px"><a class="btn pri" href="#armado">Ver en Armado</a><a class="btn" href="#nuevo">Cargar otro pedido</a><a class="btn" href="#stock">Ver el stock</a></div>`;
+};
+function simular() {
+  const d = draft();
+  const base = d.items[0] ? d.items[0].pid : S.prods[0].id;
+  const p = prod(base), disp = disponible(base);
+  const cant = Math.min(120, disp > 1 ? Math.max(1, Math.round(disp * 0.6)) : 6);
+  const otros = S.clientes.filter(c => c.id !== d.cli && c.zona !== 'z5');
+  const c = otros[Math.floor(Math.random() * otros.length)];
+  S.pedidos.push({id: 'o' + S.nextNum, num: S.nextNum++, cli: c.id, estado: 'confirmado', fecha: hoy(), entrega: proximaEntrega(c.zona), items: [{pid: base, cant, precio: p.precio}], pend: [], chk: [], sim: true});
+  save();
+  if (seccionActual() === 'nuevo') {
+    draft().items.forEach((i, k) => refreshItem(k)); refreshSum();
+    document.querySelectorAll(`.it[data-pid="${base}"] .livebox`).forEach(el => { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
+    $('#nav').innerHTML = navHTML('nuevo');
+  } else render();
+  toast(`Otro vendedor confirmó ${num(cant)} ${p.nombre} para ${c.nombre}. El disponible se actualizó solo.`, 5200);
+}
+
+V.armado = m => {
+  const L = S.pedidos.filter(o => o.estado === 'confirmado').sort((a, b) => a.entrega.localeCompare(b.entrega) || a.num - b.num);
+  m.innerHTML = `<h2>Armado</h2><p class="muted" style="margin-top:-6px">${BOLT} Los pedidos llegan solos al confirmarlos. En el depósito tildan cada producto mientras lo cargan.</p>
+  ${L.length ? L.map(o => { const c = cli(o.cli); const listo = o.chk.length === o.items.length; return `<div class="item"><div class="row"><b class="sp">${o.num} · ${esc(c.nombre)}</b><span class="tag">${esc(zona(c.zona).nombre)} · ${fCorta(o.entrega)}</span></div>
+    ${o.items.map((i, ix) => `<button type="button" class="ck ${o.chk.includes(ix) ? 'on' : ''}" data-act="tick" data-o="${o.id}" data-ix="${ix}" aria-pressed="${o.chk.includes(ix)}"><span class="box">✓</span><span><b>${num(i.cant)}</b> ${esc(prod(i.pid).nombre)}</span></button>`).join('')}
+    ${o.pend.length ? `<p class="muted" style="color:var(--warn);font-weight:600;margin:8px 0 0">Queda pendiente: ${esc(o.pend.map(x => x.cant + ' ' + prod(x.pid).nombre).join(', '))}</p>` : ''}
+    <div class="row" style="margin-top:10px"><span class="muted sp">${o.chk.length} de ${o.items.length} cargados</span><button type="button" class="btn pri" data-act="armado-listo" data-o="${o.id}" ${listo ? '' : 'disabled'}>Listo para repartir</button></div></div>`; }).join('') : '<div class="empty">No hay pedidos para armar. Cargá uno en “Nuevo pedido” y va a aparecer acá solo.</div>'}`;
+};
+
+let fechaRep = null;
+V.reparto = m => {
+  const f = fechaRep || hoy();
+  const L = S.pedidos.filter(o => o.entrega === f && o.estado !== 'cancelado');
+  const porZona = {}; L.forEach(o => { const z = cli(o.cli).zona; (porZona[z] = porZona[z] || []).push(o); });
+  const ent = L.filter(o => o.estado === 'entregado');
+  const accion = o => ({
+    confirmado: `<a class="btn sm" href="#armado">Falta armar</a>`,
+    armado: `<button type="button" class="btn sm pri" data-act="salio" data-o="${o.id}">Salió a repartir</button>`,
+    en_camino: `<button type="button" class="btn sm acc" data-act="entregar" data-o="${o.id}">Marcar entregado</button>`,
+    entregado: `<button type="button" class="btn sm" data-act="remito" data-o="${o.id}">Ver remito</button>`
+  })[o.estado];
+  m.innerHTML = `<div class="row"><h2 class="sp">Reparto</h2><input type="date" id="frep" value="${f}" style="width:auto" aria-label="Día de reparto"></div>
+  <div class="grid"><div class="card metric"><div class="lbl">Entregados</div><div class="val">${ent.length} de ${L.length}</div></div><div class="card metric"><div class="lbl">Vendido en el día</div><div class="val">${money(ent.reduce((a, o) => a + totalPed(o), 0))}</div></div></div>
+  <p class="muted">${BOLT} Ordenado por zona. Al marcar la entrega, el stock se descuenta solo y queda el remito.</p>
+  ${Object.keys(porZona).length ? Object.entries(porZona).map(([z, os]) => `<h3>${esc(zona(z).nombre)}</h3>${os.map(o => { const c = cli(o.cli); return `<div class="item"><div class="row"><b class="sp">${o.num} · ${esc(c.nombre)}</b>${tagEst(o.estado)}</div><div class="muted">${esc(c.loc)} · ${o.items.length} ${plural(o.items.length, 'producto', 'productos')} · ${num(unidades(o))} unidades</div><div class="row" style="margin-top:8px"><button type="button" class="btn sm" data-act="ver-pedido" data-o="${o.id}">Ver pedido</button>${accion(o)}</div></div>`; }).join('')}`).join('') : '<div class="empty">No hay pedidos para ese día.</div>'}`;
+};
+function entregar(o) {
+  const c = cli(o.cli);
+  modal(`Entregar pedido ${o.num}`, `<p><b>${esc(c.nombre)}</b> · ${esc(c.loc)}</p>
+    <div class="scroll"><table><tr><th>Producto</th><th class="n">Cant.</th></tr>${o.items.map(i => `<tr><td>${esc(prod(i.pid).nombre)}</td><td class="n">${num(i.cant)}</td></tr>`).join('')}</table></div>
+    <p style="text-align:right;font-size:18px"><b>Total ${money(totalPed(o))}</b></p>
+    <label for="medio">¿Cómo paga?</label><select id="medio"><option value="cc">Cuenta corriente</option><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option></select>
+    <p class="muted">${BOLT} Al confirmar, el stock se descuenta solo y se arma el remito.</p>`,
+    [['Confirmar entrega', () => {
+      const medio = $('#medio').value;
+      o.items.forEach(i => { prod(i.pid).stock -= i.cant; S.movs.unshift({fecha: hoy(), pid: i.pid, cant: -i.cant, motivo: 'Entrega pedido ' + o.num}); });
+      o.estado = 'entregado'; o.entregado = hoy(); o.remito = S.nextRemito++; o.medio = medio;
+      if (medio !== 'cc') S.pagos.push({cli: o.cli, fecha: hoy(), monto: totalPed(o), medio});
+      save(); dlg.close(); toast(`Pedido ${o.num} entregado. El stock se descontó y quedó el remito N° ${o.remito}.`, 4200); render();
+    }, 'pri']]);
+}
+
+let qStock = '';
+function stockTabla() {
+  const q = qStock.trim().toLowerCase();
+  const sev = p => { const d = disponible(p.id); return d < 0 ? 0 : d === 0 ? 1 : d < p.min ? 2 : 3; };
+  const L = S.prods.filter(p => !q || (p.nombre + ' ' + p.cat).toLowerCase().includes(q)).sort((a, b) => sev(a) - sev(b) || a.nombre.localeCompare(b.nombre));
+  return `<div class="scroll"><table class="stk"><tr><th>Producto</th><th class="n">Hay</th><th class="n">Prometido</th><th class="n">Disponible</th></tr>
+  ${L.map(p => { const e = estadoStock(p); return `<tr><td><div class="nm">${esc(p.nombre)}</div><div class="sub">${esc(p.cat)} · mínimo ${num(p.min)}${enCamino(p.id) ? ` · ${num(enCamino(p.id))} en camino` : ''}</div><span class="tag ${e[0]}" style="margin-top:4px">${e[1]}</span> <button type="button" class="link" data-act="ajuste" data-p="${p.id}">Ajustar</button></td><td class="n">${num(p.stock)}</td><td class="n">${num(prometido(p.id))}</td><td class="n" style="font-weight:700;font-size:17px;${disponible(p.id) < p.min ? 'color:var(--bad)' : ''}">${num(disponible(p.id))}</td></tr>`; }).join('')}</table></div>`;
+}
+V.stock = m => {
+  m.innerHTML = `<div class="row"><h2 class="sp">Stock</h2><a class="btn" href="#compras">Cargar mercadería que llegó</a></div>
+  <p class="muted" style="margin-top:-4px">${BOLT} Se mueve solo con cada pedido, entrega y compra. “Hay” es lo que está en el depósito, “Prometido” lo que ya está en pedidos sin entregar y “Disponible” lo que se puede vender.</p>
+  <input id="qs" placeholder="Buscar producto" value="${esc(qStock)}" autocomplete="off" style="margin-bottom:10px">
+  <div id="stbl">${stockTabla()}</div>
+  <h3>Últimos movimientos</h3>
+  ${S.movs.length ? `<div class="scroll"><table><tr><th>Día</th><th>Producto</th><th class="n">Cant.</th><th>Motivo</th></tr>${S.movs.slice(0, 12).map(x => `<tr><td>${fCorta(x.fecha)}</td><td>${esc(prod(x.pid).nombre)}</td><td class="n" style="color:${x.cant < 0 ? 'var(--bad)' : 'var(--ok)'};font-weight:700">${x.cant > 0 ? '+' : ''}${num(x.cant)}</td><td>${esc(x.motivo)}</td></tr>`).join('')}</table></div>` : '<p class="muted">Sin movimientos.</p>'}`;
+};
+
+function msgProveedor(v, rows) { return `¡Hola! Te paso el pedido de Distribuidora Madacilo:\n${rows.map(r => `- ${r.q} ${prod(r.pid).nombre}`).join('\n')}\nGracias.`; }
+V.compras = m => {
+  const sug = {}; S.prods.forEach(p => { const q = sugerido(p); if (q > 0) (sug[p.prov] = sug[p.prov] || []).push({pid: p.id, q}); });
+  const pedidas = S.compras.filter(k => k.estado === 'pedida').sort((a, b) => a.llega.localeCompare(b.llega));
+  const recibidas = S.compras.filter(k => k.estado === 'recibida').sort((a, b) => b.recibida.localeCompare(a.recibida)).slice(0, 5);
+  m.innerHTML = `<h2>Compras</h2>
+  <h3 style="margin-top:4px">Mercadería en camino</h3>
+  ${pedidas.length ? pedidas.map(k => `<div class="item"><div class="row"><b class="sp">${esc(prov(k.prov).nombre)}</b><span class="tag ${k.llega <= hoy() ? 'warn' : ''}">Llega ${fCorta(k.llega)}</span></div><div class="muted">${esc(k.items.map(i => i.cant + ' ' + prod(i.pid).nombre).join(' · '))}</div><button type="button" class="btn sm pri" data-act="recibir" data-k="${k.id}" style="margin-top:10px">Llegó: cargar al stock</button></div>`).join('') : '<p class="muted">No hay compras en camino.</p>'}
+  <h3>Compra sugerida</h3>
+  <p class="muted" style="margin-top:-4px">${BOLT} La calcula el sistema con lo prometido, lo pendiente, lo que ya está en camino y el mínimo de cada producto.</p>
+  ${Object.keys(sug).length ? Object.entries(sug).map(([v, rows]) => `<div class="item"><div class="row"><b class="sp">${esc(prov(v).nombre)}</b><span class="muted">Pide: ${esc(prov(v).dias)}</span></div>
+    <div class="scroll" style="margin-top:8px"><table><tr><th>Producto</th><th class="n">Disponible</th><th class="n">Pedir</th></tr>${rows.map(r => `<tr><td>${esc(prod(r.pid).nombre)}</td><td class="n">${num(disponible(r.pid))}</td><td class="n"><b>${num(r.q)}</b></td></tr>`).join('')}</table></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-act="copiar-prov" data-v="${v}">Copiar pedido para el proveedor</button><button type="button" class="btn sm pri" data-act="pedir" data-v="${v}">Marcar como pedido</button></div></div>`).join('') : '<p class="muted">Por ahora no hace falta comprar nada.</p>'}
+  <h3>Últimas compras recibidas</h3>
+  ${recibidas.length ? recibidas.map(k => `<div class="item"><div class="row"><b class="sp">${esc(prov(k.prov).nombre)}</b><span class="tag ok">Recibida ${fCorta(k.recibida)}</span></div><div class="muted">${esc(k.items.map(i => i.cant + ' ' + prod(i.pid).nombre).join(' · '))}</div></div>`).join('') : '<p class="muted">Todavía no hay compras recibidas.</p>'}`;
+};
+function sugeridoDe(v) { return S.prods.filter(p => p.prov === v).map(p => ({pid: p.id, q: sugerido(p)})).filter(r => r.q > 0); }
+function recibir(k) {
+  modal('Llegó la compra de ' + prov(k.prov).nombre, `<p class="muted">Revisá lo que llegó. Si vino distinto, cambiá la cantidad.</p>
+    ${k.items.map((i, ix) => `<label for="rc${ix}">${esc(prod(i.pid).nombre)}</label><input id="rc${ix}" type="number" inputmode="numeric" min="0" value="${i.cant}">`).join('')}
+    <p class="muted">${BOLT} Al guardar, el stock sube solo y el sistema avisa qué pendientes ya se pueden mandar.</p>`,
+    [['Cargar al stock', () => {
+      k.items.forEach((i, ix) => { const q = Math.max(0, parseInt($('#rc' + ix).value, 10) || 0); i.cant = q; prod(i.pid).stock += q; if (q) S.movs.unshift({fecha: hoy(), pid: i.pid, cant: q, motivo: 'Compra recibida · ' + prov(k.prov).nombre}); });
+      k.estado = 'recibida'; k.recibida = hoy(); save(); dlg.close();
+      const listos = S.pedidos.filter(o => (o.pend || []).some(x => disponible(x.pid) >= x.cant));
+      toast(listos.length ? `Stock actualizado. Ya podés mandar los pendientes de ${listos.map(o => cli(o.cli).nombre).join(', ')}: mirá Avisos.` : 'Stock actualizado.', 5200);
+      render();
+    }, 'pri']]);
+}
+
+V.cobros = m => {
+  const L = S.clientes.map(c => ({c, s: saldo(c.id)})).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+  const tot = L.reduce((a, x) => a + x.s, 0);
+  const ult = S.pagos.slice().sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 8);
+  m.innerHTML = `<h2>Cobros</h2>
+  <div class="grid"><div class="card metric"><div class="lbl">Por cobrar</div><div class="val">${money(tot)}</div></div><div class="card metric"><div class="lbl">Clientes con saldo</div><div class="val">${L.length}</div></div></div>
+  <p class="muted">${BOLT} El saldo se arma solo con cada entrega en cuenta corriente y cada pago.</p>
+  ${L.length ? L.map(x => `<div class="item"><div class="row"><b class="sp">${esc(x.c.nombre)}</b><b>${money(x.s)}</b></div><div class="muted">${esc(x.c.loc)} · ${esc(zona(x.c.zona).nombre)}</div><button type="button" class="btn sm pri" data-act="pago" data-c="${x.c.id}" style="margin-top:8px">Registrar pago</button></div>`).join('') : '<div class="empty">Nadie debe nada.</div>'}
+  <h3>Últimos pagos</h3>
+  ${ult.length ? `<div class="scroll"><table><tr><th>Día</th><th>Cliente</th><th>Medio</th><th class="n">Monto</th></tr>${ult.map(p => `<tr><td>${fCorta(p.fecha)}</td><td>${esc(cli(p.cli).nombre)}</td><td>${MEDIO[p.medio]}</td><td class="n">${money(p.monto)}</td></tr>`).join('')}</table></div>` : '<p class="muted">Sin pagos.</p>'}`;
+};
+
+let qCli = '';
+function cliLista() {
+  const q = qCli.trim().toLowerCase();
+  const L = S.clientes.filter(c => !q || (c.nombre + ' ' + c.loc).toLowerCase().includes(q)).sort((a, b) => a.nombre.localeCompare(b.nombre));
+  return L.map(c => { const s = saldo(c.id); const ult = S.pedidos.filter(o => o.cli === c.id && o.estado !== 'cancelado').sort((a, b) => b.num - a.num)[0]; return `<button type="button" class="item pcard" data-act="ver-cli" data-c="${c.id}"><div class="row"><b class="sp">${esc(c.nombre)}</b>${s > 0 ? `<span class="tag warn">Debe ${money(s)}</span>` : '<span class="tag ok">Al día</span>'}</div><div class="muted">${esc(c.loc)} · ${esc(zona(c.zona).nombre)}${ult ? ' · último pedido ' + fCorta(ult.fecha) : ''}</div></button>`; }).join('') || '<div class="empty">No hay clientes con ese nombre.</div>';
+}
+V.clientes = m => {
+  m.innerHTML = `<div class="row"><h2 class="sp">Clientes</h2><button type="button" class="btn" data-act="nuevo-cli" data-n="">+ Nuevo cliente</button></div>
+  <input id="qc" placeholder="Buscar cliente" value="${esc(qCli)}" autocomplete="off" style="margin-bottom:10px"><div id="clist">${cliLista()}</div>`;
+};
+function verCliente(c) {
+  const L = S.pedidos.filter(o => o.cli === c.id).sort((a, b) => b.num - a.num);
+  const pend = L.flatMap(o => o.pend || []);
+  modal(c.nombre, `<p class="muted">${esc(c.loc)} · ${esc(zona(c.zona).nombre)} · próximo reparto ${fCorta(proximaEntrega(c.zona))}</p>
+    <p>${saldo(c.id) > 0 ? `<span class="tag warn">Debe ${money(saldo(c.id))}</span>` : '<span class="tag ok">Cuenta al día</span>'}</p>
+    ${pend.length ? `<p class="alert">Pendiente: ${esc(pend.map(x => x.cant + ' ' + prod(x.pid).nombre).join(', '))}</p>` : ''}
+    <h3 style="margin-top:8px">Pedidos</h3>${L.length ? `<div class="scroll"><table><tr><th>N°</th><th>Entrega</th><th>Estado</th><th class="n">Total</th></tr>${L.map(o => `<tr><td>${o.num}</td><td>${fCorta(o.entrega)}</td><td>${tagEst(o.estado)}</td><td class="n">${money(totalPed(o))}</td></tr>`).join('')}</table></div>` : '<p class="muted">Todavía no tiene pedidos.</p>'}`,
+    [['Cargar pedido para este cliente', () => { S.draft = {cli: c.id, entrega: null, items: [], cq: ''}; save(); dlg.close(); location.hash = '#nuevo'; }, 'pri']]);
+}
+function nuevoCliente(nombre, alCrear) {
+  modal('Nuevo cliente', `<label for="nc">Nombre</label><input id="nc" value="${esc(nombre ? nombre.replace(/^./, x => x.toUpperCase()) : '')}"><label for="nl">Localidad</label><input id="nl" placeholder="Ej: Haedo"><label for="nz">Zona de reparto</label><select id="nz">${S.zonas.map(z => `<option value="${z.id}">${esc(z.nombre)}</option>`).join('')}</select>`,
+    [['Guardar', () => { const n = $('#nc').value.trim(); if (!n) return toast('Poné el nombre'); const c = {id: 'c' + (S.nextId++), nombre: n, loc: $('#nl').value.trim() || '—', zona: $('#nz').value}; S.clientes.push(c); save(); dlg.close(); toast('Cliente creado'); alCrear ? alCrear(c) : render(); }, 'pri']]);
+}
+
+let qProd = '';
+function prodLista() {
+  const q = qProd.trim().toLowerCase();
+  const L = S.prods.filter(p => !q || (p.nombre + ' ' + p.cat).toLowerCase().includes(q));
+  return `<div class="scroll"><table class="stk"><tr><th>Producto</th><th class="n">Precio</th><th class="n">Mínimo</th></tr>${L.map(p => `<tr><td><div class="nm">${esc(p.nombre)}</div><div class="sub">${esc(p.cat)} · ${esc(prov(p.prov).nombre)}</div><button type="button" class="link" data-act="editar-prod" data-p="${p.id}">Editar</button></td><td class="n">${money(p.precio)}</td><td class="n">${num(p.min)}</td></tr>`).join('')}</table></div>`;
+}
+V.productos = m => {
+  m.innerHTML = `<div class="row"><h2 class="sp">Productos</h2><button type="button" class="btn" data-act="editar-prod" data-p="">+ Nuevo producto</button></div>
+  <p class="muted" style="margin-top:-4px">Precios de la tienda online (minoristas), de ejemplo. En el sistema real va su lista mayorista.</p>
+  <input id="qp" placeholder="Buscar producto" value="${esc(qProd)}" autocomplete="off" style="margin-bottom:10px"><div id="plist">${prodLista()}</div>`;
+};
+function editarProd(p) {
+  const cats = [...new Set(S.prods.map(x => x.cat))];
+  modal(p ? 'Editar producto' : 'Nuevo producto', `<label for="pn">Nombre</label><input id="pn" value="${esc(p ? p.nombre : '')}">
+    <label for="pc">Categoría</label><select id="pc">${cats.map(c => `<option ${p && p.cat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+    <label for="pp">Precio</label><input id="pp" type="number" inputmode="numeric" min="0" value="${p ? p.precio : ''}">
+    <label for="pm">Stock mínimo</label><input id="pm" type="number" inputmode="numeric" min="0" value="${p ? p.min : 12}">
+    ${p ? '' : '<label for="ps">Stock inicial</label><input id="ps" type="number" inputmode="numeric" min="0" value="0">'}
+    <label for="pv">Proveedor</label><select id="pv">${S.provs.map(v => `<option value="${v.id}" ${p && p.prov === v.id ? 'selected' : ''}>${esc(v.nombre)}</option>`).join('')}</select>`,
+    [['Guardar', () => {
+      const n = $('#pn').value.trim(); if (!n) return toast('Poné el nombre');
+      const d = {nombre: n, cat: $('#pc').value, precio: Number($('#pp').value) || 0, min: Number($('#pm').value) || 0, prov: $('#pv').value};
+      if (p) Object.assign(p, d); else { const np = Object.assign({id: 'p' + (S.nextId++), stock: Number($('#ps').value) || 0}, d); S.prods.push(np); if (np.stock) S.movs.unshift({fecha: hoy(), pid: np.id, cant: np.stock, motivo: 'Stock inicial'}); }
+      save(); dlg.close(); toast('Producto guardado'); render();
+    }, 'pri']]);
+}
+
+V.proveedores = m => {
+  m.innerHTML = `<h2>Proveedores</h2><p class="muted" style="margin-top:-6px">Nombres de ejemplo. En el sistema real van sus proveedores y sus días de pedido.</p>
+  ${S.provs.map(v => { const ps = S.prods.filter(p => p.prov === v.id); const s = sugeridoDe(v.id); return `<div class="item"><div class="row"><b class="sp">${esc(v.nombre)}</b>${s.length ? `<a class="tag warn" href="#compras" style="text-decoration:none">${s.length} para pedir</a>` : '<span class="tag ok">Al día</span>'}</div><div class="muted">Se le pide: ${esc(v.dias)} · ${ps.length} ${plural(ps.length, 'producto', 'productos')}</div><div class="muted" style="margin-top:4px">${esc(ps.map(p => p.nombre).join(' · '))}</div></div>`; }).join('')}`;
+};
+
+/* ---------- acciones ---------- */
+const ped = id => S.pedidos.find(o => o.id === id);
+const ACT = {
+  cerrar: () => dlg.close(),
+  reset: () => { if (!confirm('¿Reiniciar la demo? Vuelven los datos de ejemplo del principio.')) return; S = seed(); S.welcomed = true; save(); location.hash = '#inicio'; render({top: true}); toast('Demo reiniciada'); },
+  filtro: d => { filtroPed = d.f; render(); },
+  'ver-pedido': d => verPedido(ped(d.o)),
+  'copiar-msg': d => copiar(mensajePedido(ped(d.o)), 'Mensaje copiado: pegalo en el chat del cliente'),
+  remito: d => verRemito(ped(d.o)),
+  'pend-pedido': d => {
+    const o = ped(d.o); const listos = o.pend.filter(x => disponible(x.pid) >= x.cant); if (!listos.length) return;
+    const c = cli(o.cli);
+    const n = {id: 'o' + S.nextNum, num: S.nextNum++, cli: o.cli, estado: 'confirmado', fecha: hoy(), entrega: proximaEntrega(c.zona), items: listos.map(x => ({pid: x.pid, cant: x.cant, precio: prod(x.pid).precio})), pend: [], chk: []};
+    o.pend = o.pend.filter(x => !listos.includes(x)); S.pedidos.push(n); save(); location.hash = '#listo?' + n.id;
+  },
+  'elegir-cli': d => { const dr = draft(); dr.cli = d.c; dr.entrega = null; dr.cq = ''; save(); render(); setTimeout(() => { const p = $('#pq'); p && p.focus(); }, 30); },
+  'cambiar-cli': () => { const dr = draft(); dr.cli = null; dr.entrega = null; save(); render(); setTimeout(() => { const q = $('#cq'); q && q.focus(); }, 30); },
+  'nuevo-cli': d => nuevoCliente(d.n, seccionActual() === 'nuevo' ? c => { const dr = draft(); dr.cli = c.id; dr.cq = ''; save(); render(); } : null),
+  'ver-cli': d => verCliente(cli(d.c)),
+  repetir: d => { const o = ped(d.o), dr = draft(); o.items.forEach(i => { const e = dr.items.find(x => x.pid === i.pid); if (e) e.cant += i.cant; else dr.items.push({pid: i.pid, cant: i.cant, op: 'pend'}); }); save(); render(); toast('Cargamos el último pedido. Ajustá las cantidades si hace falta.'); },
+  agregar: d => {
+    const dr = draft(); const e = dr.items.findIndex(x => x.pid === d.p);
+    if (e >= 0) { dr.items[e].cant += 1; } else dr.items.push({pid: d.p, cant: 1, op: 'pend'});
+    save(); refreshItems(); refreshSum();
+    const pq = $('#pq'); pq.value = ''; $('#pres').innerHTML = '';
+    const k = e >= 0 ? e : dr.items.length - 1; const inp = document.querySelector(`.cant[data-k="${k}"]`);
+    if (inp) { inp.focus(); inp.select(); inp.closest('.it').scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
+  },
+  quitar: d => { draft().items.splice(Number(d.k), 1); save(); refreshItems(); refreshSum(); },
+  menos: d => { const i = draft().items[d.k]; i.cant = Math.max(0, i.cant - 1); save(); document.querySelector(`.cant[data-k="${d.k}"]`).value = i.cant; refreshItem(d.k); refreshSum(); },
+  mas: d => { const i = draft().items[d.k]; i.cant += 1; save(); document.querySelector(`.cant[data-k="${d.k}"]`).value = i.cant; refreshItem(d.k); refreshSum(); },
+  confirmar: () => confirmarPedido(),
+  simular: () => simular(),
+  tick: d => { const o = ped(d.o), ix = Number(d.ix); o.chk = o.chk.includes(ix) ? o.chk.filter(x => x !== ix) : o.chk.concat(ix); save(); render(); },
+  'armado-listo': d => { const o = ped(d.o); o.estado = 'armado'; save(); toast(`Pedido ${o.num} listo: ya aparece en Reparto.`); render(); },
+  salio: d => { const o = ped(d.o); o.estado = 'en_camino'; save(); toast(`Pedido ${o.num} en camino.`); render(); },
+  entregar: d => entregar(ped(d.o)),
+  ajuste: d => { const p = prod(d.p); modal('Ajustar stock', `<p><b>${esc(p.nombre)}</b></p><p class="muted">Hoy figura ${num(p.stock)} en el depósito. Poné lo que contaste.</p><label for="aj">Contaste</label><input id="aj" type="number" inputmode="numeric" min="0" value="${p.stock}">`, [['Guardar', () => { const v = Math.max(0, parseInt($('#aj').value, 10) || 0); const dlt = v - p.stock; if (dlt) { p.stock = v; S.movs.unshift({fecha: hoy(), pid: p.id, cant: dlt, motivo: 'Ajuste por conteo'}); } save(); dlg.close(); toast('Stock ajustado'); render(); }, 'pri']]); },
+  recibir: d => recibir(S.compras.find(k => k.id === d.k)),
+  'copiar-prov': d => copiar(msgProveedor(d.v, sugeridoDe(d.v)), 'Pedido copiado: pegalo en el WhatsApp del proveedor'),
+  pedir: d => { const rows = sugeridoDe(d.v); if (!rows.length) return; S.compras.push({id: 'k' + (S.nextId++), prov: d.v, fecha: hoy(), llega: sumar(hoy(), 2), estado: 'pedida', items: rows.map(r => ({pid: r.pid, cant: r.q}))}); save(); toast(`Compra a ${prov(d.v).nombre} anotada: llega ${fCorta(sumar(hoy(), 2))}.`); render(); },
+  pago: d => { const c = cli(d.c), s = saldo(c.id); modal('Pago de ' + c.nombre, `<p class="muted">Debe ${money(s)}</p><label for="pm2">Monto</label><input id="pm2" type="number" inputmode="numeric" min="0" value="${Math.round(s)}"><label for="pmm">Medio</label><select id="pmm"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option></select>`, [['Guardar pago', () => { const v = Number($('#pm2').value) || 0; if (v <= 0) return toast('Poné el monto'); S.pagos.push({cli: c.id, fecha: hoy(), monto: v, medio: $('#pmm').value}); save(); dlg.close(); toast('Pago registrado'); render(); }, 'pri']]); },
+  'editar-prod': d => editarProd(d.p ? prod(d.p) : null)
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const f = ACT[b.dataset.act]; if (!f) return;
+  e.preventDefault(); f(b.dataset, b);
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'cq') { draft().cq = t.value; $('#cres').innerHTML = cliRes(t.value); }
+  else if (t.id === 'pq') { $('#pres').innerHTML = prodRes(t.value); }
+  else if (t.classList.contains('cant')) { const k = t.dataset.k; const i = draft().items[k]; i.cant = Math.max(0, parseInt(t.value, 10) || 0); save(); refreshItem(k); refreshSum(); }
+  else if (t.id === 'qs') { qStock = t.value; $('#stbl').innerHTML = stockTabla(); }
+  else if (t.id === 'qc') { qCli = t.value; $('#clist').innerHTML = cliLista(); }
+  else if (t.id === 'qp') { qProd = t.value; $('#plist').innerHTML = prodLista(); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.name && t.name.startsWith('op-')) { const k = t.name.slice(3); draft().items[k].op = t.value; save(); refreshSum(); }
+  else if (t.id === 'fent') { draft().entrega = t.value; save(); }
+  else if (t.id === 'frep') { fechaRep = t.value || null; render(); }
+  else if (t.id === 'cq' || t.id === 'pq') { save(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'pq') { const b = $('#pres button[data-act="agregar"]'); if (b) { e.preventDefault(); b.click(); } }
+  if (e.key === 'Enter' && e.target.id === 'cq') { const b = $('#cres button'); if (b) { e.preventDefault(); b.click(); } }
+});
+// Otra pestaña con la demo abierta: el stock se actualiza en vivo
+window.addEventListener('storage', e => {
+  if (e.key !== KEY || !e.newValue) return;
+  try { const nuevo = JSON.parse(e.newValue); const d = S.draft; S = nuevo; S.draft = d; } catch (x) { return; }
+  if (seccionActual() === 'nuevo') { draft().items.forEach((i, k) => refreshItem(k)); refreshSum(); $('#nav').innerHTML = navHTML('nuevo'); }
+  else render();
+  toast('Se actualizó el stock con un pedido cargado en otra pantalla');
+});
+window.addEventListener('hashchange', () => { if (dlg.open) dlg.close(); render({top: true}); });
+
+render({top: true});
+if (!S.welcomed) {
+  modal('Así funciona el sistema', `<p>Es una demo del sistema de pedidos y stock para Madacilo, con sus productos y clientes de ejemplo. Probá este recorrido:</p>
+    <ol style="padding-left:20px;margin:0">
+      <li style="margin-bottom:6px"><b>Cargá un pedido</b> y mirá el stock en vivo de cada producto mientras lo agregás.</li>
+      <li style="margin-bottom:6px"><b>Confirmalo:</b> queda reservado, aparece solo en Armado y el mensaje para el cliente queda escrito.</li>
+      <li style="margin-bottom:6px"><b>Armalo y entregalo</b> en Armado y Reparto: el stock baja solo y queda el remito.</li>
+      <li><b>Mirá Compras y Avisos:</b> el sistema dice qué pedir y avisa cuando ya podés mandar un pendiente.</li>
+    </ol>`, [['Ver el inicio', () => { S.welcomed = true; save(); dlg.close(); }], ['Cargar un pedido', () => { S.welcomed = true; save(); dlg.close(); location.hash = '#nuevo'; }, 'pri']]);
+}
+})();
+</script>
+</body>
+</html>

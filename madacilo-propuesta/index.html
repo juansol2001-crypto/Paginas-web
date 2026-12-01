@@ -149,6 +149,22 @@ h2{font-weight:500;font-size:clamp(31px,8.4vw,44px);line-height:1.1;margin:0 0 2
 .rep:first-of-type{border-top:none}
 .rep b{white-space:nowrap;color:var(--wood);font-size:17px}
 
+/* Stock en vivo */
+.live{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:700;color:var(--ok);white-space:nowrap}
+.live-dot{width:10px;height:10px;border-radius:50%;background:var(--ok);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+
+/* Conexiones */
+.dark .note{color:#CDBFB2}
+.hub{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:124px 14px;margin-top:4px}
+.hub-lines{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hub-card{position:relative;z-index:1;background:var(--white);color:var(--dark);border-radius:14px;padding:12px 14px;line-height:1.3}
+.hub-card b{display:block;font-size:17px}
+.hub-card span{display:block;font-size:16px;color:var(--soft)}
+.hub-core{position:absolute;left:50%;top:50%;z-index:2;margin:-36px 0 0 -90px;width:180px;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--amber);color:var(--dark);border-radius:14px;box-shadow:0 12px 30px -10px rgba(0,0,0,.6)}
+.hub-core b{font:600 22px/1.1 Oswald,sans-serif;letter-spacing:.08em}
+.hub-core span{font-size:16px;font-weight:600}
+
 /* Granja */
 .shot{height:min(560px,70svh);overflow:hidden;position:relative}
 .shot img{width:100%;height:auto;display:block}
@@ -232,7 +248,7 @@ html.js .on .pop{opacity:1;transform:none}
     </div>
     <p class="eyebrow rv" style="--d:100">Propuesta para Madacilo</p>
     <h1 class="rv" style="--d:180">Pedidos y stock en una sola pantalla</h1>
-    <p class="lead rv" style="--d:260">Así se vería el sistema con sus productos, siguiendo un pedido de punta a punta.</p>
+    <p class="lead rv" style="--d:260">Ven el stock en vivo mientras cargan cada pedido, y el sistema hace el resto.</p>
     <div class="cover-card rv" style="--d:380">
       <img src="img/japi.png" alt="Lata de cerveza Japi Lager" width="220" height="420">
       <div>
@@ -240,7 +256,7 @@ html.js .on .pop{opacity:1;transform:none}
         <p class="cc-prod">LATA JAPI LAGER X473</p>
         <div class="cc-row">
           <span>Pide <b>48</b></span>
-          <span class="disp"><span class="bolt"><svg class="i"><use href="#rayo"/></svg></span>Disponible <b data-count="210" data-delay="700">210</b></span>
+          <span class="disp"><span class="bolt"><svg class="i"><use href="#rayo"/></svg></span><b data-count="210" data-delay="700">210</b> en stock</span>
           <span class="tag tag-ok pop" style="--d:1500">Alcanza</span>
         </div>
       </div>
@@ -277,18 +293,18 @@ html.js .on .pop{opacity:1;transform:none}
 <section class="part paper" id="cargar">
   <div class="in">
     <p class="eyebrow rv">Paso 1 · Cargar</p>
-    <h2 class="rv" style="--d:80">Ven el stock mientras cargan el pedido</h2>
+    <h2 class="rv" style="--d:80">Ven el stock en vivo mientras cargan el pedido</h2>
     <div class="app rv" style="--d:200">
       <div class="app-bar"><span class="app-logo">MADACILO</span><span class="app-tab">Pedidos</span></div>
       <div class="app-body">
-        <div class="app-h">Pedido 1042 · Kiosco El Faro</div>
-        <div class="it"><div class="it-top"><div class="it-name">LATA JAPI LAGER X473</div><span class="tag tag-ok pop" style="--d:1300">Alcanza</span></div><div class="it-meta"><span>Pide <b>48</b></span><span class="disp"><span class="bolt"><svg class="i"><use href="#rayo"/></svg></span>Disponible <b data-count="210" data-delay="500">210</b></span></div></div>
-        <div class="it"><div class="it-top"><div class="it-name">GASEOSA MANAOS COLA 6X2250cc</div><span class="tag tag-ok pop" style="--d:1500">Alcanza</span></div><div class="it-meta"><span>Pide <b>10</b></span><span class="disp"><span class="bolt"><svg class="i"><use href="#rayo"/></svg></span>Disponible <b data-count="64" data-delay="700">64</b></span></div></div>
-        <div class="it"><div class="it-top"><div class="it-name">ENERGIZANTE POKEMON LATA X300 ML</div><span class="tag tag-warn pop" style="--d:1700">Faltan 16</span></div><div class="it-meta"><span>Pide <b>36</b></span><span class="disp"><span class="bolt"><svg class="i"><use href="#rayo"/></svg></span>Disponible <b data-count="20" data-delay="900">20</b></span></div></div>
-        <div class="it"><div class="it-top"><div class="it-name">STA JULIA MALBEC X 187</div><span class="tag tag-bad pop" style="--d:1900">Sin stock</span></div><div class="it-meta"><span>Pide <b>12</b></span><span class="disp"><span class="bolt"><svg class="i"><use href="#rayo"/></svg></span>Disponible <b>0</b></span></div></div>
+        <div class="app-h">Pedido 1042 · Kiosco El Faro <span class="live"><span class="live-dot"></span>En vivo</span></div>
+        <div class="it"><div class="it-top"><div class="it-name">LATA JAPI LAGER X473</div><span class="tag tag-ok pop" style="--d:1300">Alcanza</span></div><div class="it-meta"><span>Pide <b>48</b></span><span class="disp"><span class="bolt"><svg class="i"><use href="#rayo"/></svg></span>Stock <b data-count="210" data-delay="500">210</b></span></div></div>
+        <div class="it"><div class="it-top"><div class="it-name">GASEOSA MANAOS COLA 6X2250cc</div><span class="tag tag-ok pop" style="--d:1500">Alcanza</span></div><div class="it-meta"><span>Pide <b>10</b></span><span class="disp"><span class="bolt"><svg class="i"><use href="#rayo"/></svg></span>Stock <b data-count="64" data-delay="700">64</b></span></div></div>
+        <div class="it"><div class="it-top"><div class="it-name">ENERGIZANTE POKEMON LATA X300 ML</div><span class="tag tag-warn pop" style="--d:1700">Faltan 16</span></div><div class="it-meta"><span>Pide <b>36</b></span><span class="disp"><span class="bolt"><svg class="i"><use href="#rayo"/></svg></span>Stock <b data-count="20" data-delay="900">20</b></span></div></div>
+        <div class="it"><div class="it-top"><div class="it-name">STA JULIA MALBEC X 187</div><span class="tag tag-bad pop" style="--d:1900">Sin stock</span></div><div class="it-meta"><span>Pide <b>12</b></span><span class="disp"><span class="bolt"><svg class="i"><use href="#rayo"/></svg></span>Stock <b>0</b></span></div></div>
       </div>
     </div>
-    <p class="note rv" style="--d:400">El disponible ya descuenta lo que se le prometió a otros clientes.</p>
+    <p class="note rv" style="--d:400">El stock en vivo ya descuenta lo que se le prometió a otros clientes.</p>
   </div>
 </section>
 
@@ -383,6 +399,23 @@ Quedan pendientes 16 Pokémon y 12 Santa Julia, te aviso cuando lleguen.</span><
       <div class="rep"><span>BRANCA FERNET 1 X 750CC.</span><b>Pedir 24</b></div>
       <div style="margin-top:8px"><span class="btn-mock">Armar pedido al proveedor</span></div>
     </div>
+  </div>
+</section>
+
+<!-- Conexiones -->
+<section class="part dark" id="conecta">
+  <div class="in">
+    <p class="eyebrow rv">Conexiones</p>
+    <h2 class="rv" style="--d:80">Lo conectamos con las aplicaciones que ya usan</h2>
+    <div class="hub">
+      <svg class="hub-lines rv" style="--d:900" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#E2A33A" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9" vector-effect="non-scaling-stroke"><path vector-effect="non-scaling-stroke" d="M50 50 25 15"/><path vector-effect="non-scaling-stroke" d="M50 50 75 15"/><path vector-effect="non-scaling-stroke" d="M50 50 25 85"/><path vector-effect="non-scaling-stroke" d="M50 50 75 85"/></g></svg>
+      <div class="hub-card rv" style="--d:300"><b>Tienda online</b><span>madacilo.com.ar</span></div>
+      <div class="hub-card rv" style="--d:420"><b>Facturación</b><span>El sistema que usen</span></div>
+      <div class="hub-card rv" style="--d:540"><b>Planillas</b><span>Excel o Google Sheets</span></div>
+      <div class="hub-card rv" style="--d:660"><b>Otras aplicaciones</b><span>Cualquiera que ya usen</span></div>
+      <div class="hub-core pop" style="--d:200"><b>MADACILO</b><span>Pedidos y stock</span></div>
+    </div>
+    <p class="note rv" style="--d:800">Los datos pasan solos de un lado al otro, así nada se carga dos veces.</p>
   </div>
 </section>
 

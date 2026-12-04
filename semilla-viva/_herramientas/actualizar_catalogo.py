@@ -6,7 +6,8 @@ de Contabilium, este script se reemplaza por una lectura directa de Contabilium.
 Uso, desde la carpeta del repo:
     python3 -I semilla-viva/_herramientas/actualizar_catalogo.py
 
-Reescribe el bloque <script id="catalogo-datos"> de semilla-viva/index.html.
+Reescribe el bloque <script id="catalogo-datos"> de semilla-viva/index.html y, si existe,
+el de la demo del portal mayorista (semilla-viva/mayoristas/index.html).
 """
 import html
 import json
@@ -19,6 +20,7 @@ from pathlib import Path
 
 TIENDA = "https://minorista.semillaviva.com.ar"
 INDEX = Path(__file__).resolve().parent.parent / "index.html"
+PORTAL = Path(__file__).resolve().parent.parent / "mayoristas" / "index.html"
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh) catalogo-semilla-viva"}
 CATEGORIAS = [  # (slug en la tienda, clave en la web, nombre en la tienda), en orden de prioridad
     ("infusiones", "yerbas", "Yerbas e infusiones naturales"), ("dulces", "mieles", "Mieles y dulces"),
@@ -149,12 +151,13 @@ def main():
         "productos": salida,
     }
     bloque = json.dumps(datos, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    web = INDEX.read_text(encoding="utf-8")
-    nueva, n = re.subn(r'(<script type="application/json" id="catalogo-datos">).*?(</script>)',
-                       lambda m: m.group(1) + bloque + m.group(2), web, count=1, flags=re.S)
-    if n != 1:
-        sys.exit("No encontré el bloque catalogo-datos en index.html.")
-    INDEX.write_text(nueva, encoding="utf-8")
+    for archivo in [INDEX] + ([PORTAL] if PORTAL.exists() else []):
+        web = archivo.read_text(encoding="utf-8")
+        nueva, n = re.subn(r'(<script type="application/json" id="catalogo-datos">).*?(</script>)',
+                           lambda m: m.group(1) + bloque + m.group(2), web, count=1, flags=re.S)
+        if n != 1:
+            sys.exit(f"No encontré el bloque catalogo-datos en {archivo}.")
+        archivo.write_text(nueva, encoding="utf-8")
     con_stock = sum(1 for x in salida if x["s"] != 0)
     print(f"Listo: {len(salida)} productos, {con_stock} con stock, al {hoy}.")
 

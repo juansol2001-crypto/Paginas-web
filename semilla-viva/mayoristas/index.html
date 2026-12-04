@@ -3,10 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Portal para comercios · SEMILLA VIVA</title>
-<meta name="description" content="Pedidos mayoristas de SEMILLA VIVA: tu lista de precios, el stock y el pedido mínimo en un solo lugar.">
+<title>Venta mayorista de yerba mate y productos orgánicos | SEMILLA VIVA</title>
+<meta name="description" content="Distribuidora de yerba mate, harinas, mieles, aceites y almacén natural en Mataderos, CABA. Para dietéticas y comercios de Buenos Aires y el interior. Pedidos online con tu CUIT.">
+<!-- Al publicar en semillaviva.com.ar: sacar el noindex de acá y de vercel.json, sumar <link rel="canonical"> y redirigir /venta-mayorista-productos-organicos/ a esta página. -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f7f6f1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Venta mayorista de yerba mate y productos orgánicos | SEMILLA VIVA">
+<meta property="og:description" content="Yerbas, harinas, mieles, aceites y almacén natural de distintos productores en un solo pedido. Mataderos, CABA.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WholesaleStore","name":"SEMILLA VIVA","description":"Distribuidora mayorista de yerba mate, harinas, mieles, aceites y almacén natural para dietéticas y comercios.","url":"https://semillaviva.com.ar/mayoristas/","logo":"https://semillaviva.com.ar/img/logo.jpg","telephone":"+54 9 11 6869-0196","email":"info@semillaviva.com.ar","address":{"@type":"PostalAddress","streetAddress":"Av. Eva Perón 5161","addressLocality":"Mataderos","addressRegion":"Ciudad Autónoma de Buenos Aires","addressCountry":"AR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"}],"areaServed":{"@type":"Country","name":"Argentina"},"sameAs":["https://www.instagram.com/semilla_viva/","https://www.tiktok.com/@semilla_viva","https://www.youtube.com/@semilla_viva"]}
+</script>
 <link rel="icon" href="../img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,28 +73,65 @@ button { cursor: pointer; }
 /* pantallas */
 main { min-height: 70vh; }
 .screen { padding-block: clamp(24px, 4vw, 48px) clamp(40px, 6vw, 72px); }
-.screen h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); text-transform: uppercase; letter-spacing: 0.03em; overflow-wrap: break-word; }
-.screen h1:focus { outline: none; }
+.screen h1, .screen .h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); text-transform: uppercase; letter-spacing: 0.03em; overflow-wrap: break-word; }
+.screen h1:focus, .screen .h1:focus { outline: none; }
 .lead { max-width: 36em; margin-top: 12px; color: var(--tinta-2); font-size: 1.125rem; }
 .nota { color: var(--tinta-2); font-size: 0.875rem; }
 
-/* ingreso */
-.ingreso { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
-.ingreso__form { display: grid; gap: 14px; max-width: 420px; margin-top: 28px; padding: 22px; border: 1px solid var(--regla); border-radius: var(--r); background: var(--blanco); }
+/* página pública del canal mayorista + ingreso */
+.pub { padding-bottom: 0; }
+.pub__hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: clamp(24px, 5vw, 64px); align-items: start; padding-bottom: clamp(32px, 5vw, 56px); }
+.pub__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.ingreso__form { display: grid; gap: 14px; padding: 22px; border: 1.5px solid var(--tinta); border-radius: var(--r); background: var(--blanco); }
+.pub__form-h { font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .campo { display: grid; gap: 6px; }
 .campo label, .campo > span { font-size: 0.9375rem; font-weight: 500; }
 .campo input, .campo select, .campo textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1.5px solid var(--regla); border-radius: var(--r); background: var(--blanco); }
 .campo input:focus, .campo select:focus, .campo textarea:focus { border-color: var(--tinta); }
 .campo textarea { min-height: 72px; resize: vertical; }
 .campo [aria-invalid="true"] { border-color: var(--error); }
-.ingreso__alta { margin-top: 16px; font-size: 0.9375rem; color: var(--tinta-2); }
-.ingreso__fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); }
-.ingreso__fig figcaption { margin-top: 8px; color: var(--tinta-2); font-size: 0.875rem; }
-.ingreso__fig { margin: 0; }
+.pub__sec { padding-block: clamp(32px, 5vw, 56px); border-top: 1.5px solid var(--tinta); }
+.pub__sec h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem); text-transform: uppercase; letter-spacing: 0.03em; }
+.pub__intro { margin-top: 8px; color: var(--tinta-2); }
+.pub__cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; margin-top: 24px; }
+.pub__cats article { padding-top: 12px; border-top: 1px solid var(--regla); }
+.pub__cats h3 { font-size: 1.0625rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.pub__cats p { margin-top: 6px; color: var(--tinta-2); font-size: 0.9375rem; }
+.pub__fig { margin: 0; }
+.pub__fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); }
+.pub__fig figcaption { margin-top: 6px; color: var(--tinta-2); font-size: 0.8125rem; }
+.pub__marcas { padding-block: 28px; border-top: 1.5px solid var(--tinta); background: var(--kraft-2); }
+.pub__marcas-h { margin-bottom: 14px; color: var(--kraft-tinta); font-size: 0.9375rem; font-weight: 600; }
+.pub__marcas-view { overflow: hidden; }
+.pub__marcas-track { display: flex; gap: 14px; width: max-content; margin: 0; padding: 0 var(--gut); list-style: none; animation: correr 50s linear infinite; }
+.pub__marcas-view:hover .pub__marcas-track, .pub__marcas-view:focus-within .pub__marcas-track { animation-play-state: paused; }
+.pub__marcas-track img { width: 84px; height: 84px; padding: 4px; border-radius: var(--r); background: var(--blanco); object-fit: contain; }
+@keyframes correr { to { transform: translateX(-50%); } }
+.pub__pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; margin-top: 24px; padding: 0; list-style: none; counter-reset: paso; }
+.pub__pasos li { counter-increment: paso; padding-top: 12px; border-top: 1px solid var(--regla); }
+.pub__pasos li::before { content: counter(paso); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 10px; border-radius: 50%; background: var(--cielo); color: var(--blanco); font-weight: 700; }
+.pub__pasos h3 { font-size: 1.0625rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.pub__pasos p { margin-top: 6px; color: var(--tinta-2); }
+.pub__dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.pub__zonas { margin: 18px 0 0; }
+.pub__zonas dt { margin-top: 14px; font-weight: 600; }
+.pub__zonas dd { margin: 2px 0 0; color: var(--tinta-2); }
+.pub__alta { display: grid; gap: 12px; padding: 22px; border: 1.5px solid var(--tinta); border-radius: var(--r); background: var(--blanco); }
+.pub__alta h2 { font-size: 1.25rem; letter-spacing: 0.04em; }
+.pub__alta .btn { justify-self: start; }
+.pub__faq { margin-top: 18px; border-top: 1px solid var(--regla); }
+.pub__faq details { border-bottom: 1px solid var(--regla); }
+.pub__faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 8px 0; font-weight: 500; cursor: pointer; list-style: none; }
+.pub__faq summary::-webkit-details-marker { display: none; }
+.pub__faq summary::after { content: "+"; flex: none; font-size: 1.375rem; line-height: 1; }
+.pub__faq details[open] summary::after { content: "−"; }
+.pub__faq p { max-width: 46em; padding-bottom: 14px; color: var(--tinta-2); }
+.pub__contacto ul { display: grid; gap: 6px; margin-top: 14px; padding: 0; list-style: none; }
+.pub__contacto b { font-weight: 600; }
 
 /* lista */
 .lista__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; padding-bottom: 18px; border-bottom: 1.5px solid var(--tinta); }
-.lista__head h1 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); }
+.lista__head .h1 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); }
 .cond { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; padding: 0; list-style: none; color: var(--tinta-2); font-size: 0.9375rem; }
 .cond b { color: var(--tinta); font-weight: 600; }
 .lista__ok { flex-basis: 100%; min-height: 0; color: var(--yerba); font-size: 0.9375rem; font-weight: 500; }
@@ -212,9 +257,9 @@ main { min-height: 70vh; }
   .bbar__t span { display: block; color: var(--tinta-2); font-size: 0.875rem; }
   .bbar__t span.is-ok { color: var(--yerba); }
   .bbar .btn { flex: none; }
-  .ingreso, .recibe { grid-template-columns: minmax(0, 1fr); }
-  .ingreso__fig { order: -1; }
-  .ingreso__fig img { aspect-ratio: 16 / 9; }
+  .pub__hero, .pub__dos, .recibe { grid-template-columns: minmax(0, 1fr); }
+  .pub__cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pub__pasos { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 34rem) {
   .top__t small, .demo__largo, .top__user b { display: none; }
@@ -228,10 +273,14 @@ main { min-height: 70vh; }
   .fila .qty { grid-area: qty; }
   .alta__dos { grid-template-columns: minmax(0, 1fr); }
   .ped details { padding-left: 0; }
+  .pub__cats { grid-template-columns: minmax(0, 1fr); }
+  .pub__marcas-track img { width: 68px; height: 68px; }
 }
 @media (min-width: 34.01rem) { .demo__corto { display: none; } }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  .pub__marcas-track { animation: none; }
+  .pub__marcas-view { overflow-x: auto; }
 }
 </style>
 </head>
@@ -239,7 +288,7 @@ main { min-height: 70vh; }
 
 <header class="top">
   <div class="wrap top__in">
-    <a class="top__logo" href="../" aria-label="Volver a la web de SEMILLA VIVA"><img src="../img/logo.jpg" width="44" height="44" alt=""><span class="top__t mayus">Portal para comercios<small>SEMILLA VIVA · Mataderos</small></span></a>
+    <a class="top__logo" href="../" aria-label="Volver a la web de SEMILLA VIVA"><img src="../img/logo.jpg" width="44" height="44" alt=""><span class="top__t mayus">Venta mayorista<small>SEMILLA VIVA · Mataderos</small></span></a>
     <div class="top__user" data-user hidden>
       <b data-user-n>Dietética de prueba</b>
       <button class="link" type="button" data-salir>Salir</button>
@@ -250,24 +299,112 @@ main { min-height: 70vh; }
 
 <main id="main">
 
-<!-- 1. ingreso -->
-<section class="screen" data-screen="ingreso" aria-labelledby="in-h">
-  <div class="wrap ingreso">
+<!-- 1. página pública del canal mayorista (la que ve Google) con el ingreso al portal -->
+<section class="screen pub" data-screen="ingreso" aria-labelledby="in-h">
+  <div class="wrap pub__hero">
     <div>
-      <h1 id="in-h" tabindex="-1">Pedidos mayoristas</h1>
-      <p class="lead">Con el CUIT de tu comercio ves tus precios y el stock del día. El pedido lo mandás a cualquier hora, sin esperar la lista por WhatsApp.</p>
-      <form class="ingreso__form" data-ingreso novalidate>
-        <div class="campo"><label for="in-cuit">CUIT del comercio</label><input id="in-cuit" name="cuit" inputmode="numeric" autocomplete="username" value="30-12345678-9"></div>
-        <div class="campo"><label for="in-clave">Clave</label><input id="in-clave" name="clave" type="password" autocomplete="current-password" value="semillaviva"></div>
-        <button class="btn btn--cielo" type="submit">Entrar</button>
-        <p class="nota">Demo: los datos ya están cargados.</p>
-      </form>
-      <p class="ingreso__alta">¿Todavía no tenés usuario? Pedí el alta al WhatsApp mayorista, <a href="https://wa.me/5491168690196" style="white-space:nowrap">11 6869-0196</a>.</p>
+      <p class="nota mayus">Venta mayorista · Mataderos, CABA</p>
+      <h1 id="in-h" tabindex="-1">Venta mayorista de yerba mate y productos orgánicos</h1>
+      <p class="lead">Yerbas, harinas, mieles, aceites y almacén natural de distintos productores, en un solo pedido. Para dietéticas, almacenes naturales, tiendas online y gastronomía de CABA, la provincia y el interior.</p>
+      <p class="pub__ctas"><a class="btn" href="#alta">Quiero ser cliente</a><a class="btn btn--linea" href="https://wa.me/5491168690196">WhatsApp mayorista</a></p>
     </div>
-    <figure class="ingreso__fig">
-      <img src="../img/todas-nuestras-yerbas.jpg" width="900" height="675" alt="Paquetes de yerba de distintas marcas apilados en el local de SEMILLA VIVA">
-      <figcaption>Las yerbas del local de Av. Eva Perón 5161, Mataderos.</figcaption>
-    </figure>
+    <form class="ingreso__form" data-ingreso novalidate aria-labelledby="in-form-h">
+      <h2 class="pub__form-h" id="in-form-h">Ya soy cliente</h2>
+      <p class="nota">Entrá con tu CUIT para ver tu lista de precios, el stock y hacer el pedido.</p>
+      <div class="campo"><label for="in-cuit">CUIT del comercio</label><input id="in-cuit" name="cuit" inputmode="numeric" autocomplete="username" value="30-12345678-9"></div>
+      <div class="campo"><label for="in-clave">Clave</label><input id="in-clave" name="clave" type="password" autocomplete="current-password" value="semillaviva"></div>
+      <button class="btn btn--cielo" type="submit">Entrar</button>
+      <p class="nota">Demo: los datos ya están cargados. ¿No tenés usuario? <a href="#alta">Pedí el alta</a>.</p>
+    </form>
+  </div>
+
+  <div class="wrap pub__sec" id="productos">
+    <h2>Qué distribuimos</h2>
+    <p class="pub__intro">Productos orgánicos, naturales y gourmet. Solo dicen «orgánico» los que tienen esa certificación.</p>
+    <div class="pub__cats">
+      <article><h3>Yerba mate e infusiones</h3><p>Orgánicas, barbacuá, despaladas y para tereré, en paquetes de 500 g y 1 kg y en packs. Anna Park, Atiguá, Lapacho Rosa, Tres Generaciones, Kalena, Grapia Milenaria, Tucanguá, La Obereña, Porongo y Jesper. Infusiones León de Poncho.</p></article>
+      <article><h3>Harinas y cereales</h3><p>Harinas integrales de trigo y centeno de Fincas El Paraíso, sarraceno de Semillas Gauchas, espelta de Molino Mayal, mijo y quinua de Calma Tierra. Pastas Qui-noa Catamarca.</p></article>
+      <article><h3>Mieles y dulces</h3><p>Miel orgánica, mermeladas y dulce de leche de Las Quinas, mieles de Miel de Monte y Ceybo, y mantequilla de maní Nina's.</p></article>
+      <article><h3>Aceites y vinagres</h3><p>Aceite de oliva extra virgen orgánico de Biolive, Frutos del Norte y San Nicolás, aceite de coco Napus y vinagre de manzana con la madre de Pampa Gourmet.</p></article>
+      <article><h3>Almacén, snacks y bebidas</h3><p>Granolas Archimboldo, barras Ki-bar y Crudda, conservas de Finca Lecumberri, kombucha Booch y vinos orgánicos de Familia Cecchin.</p></article>
+      <figure class="pub__fig"><img src="../img/todas-nuestras-yerbas.jpg" width="900" height="675" alt="Paquetes de yerba de distintas marcas apilados en el local de SEMILLA VIVA" loading="lazy"><figcaption>Parte de las yerbas que distribuimos, en el local de Mataderos.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="pub__marcas" data-marcas>
+    <div class="wrap"><h2 class="pub__marcas-h">Algunas de las marcas que distribuimos</h2></div>
+    <div class="pub__marcas-view">
+      <ul class="pub__marcas-track">
+          <li><img src="../img/marcas/las-quinas.png" width="200" height="200" alt="Las Quinas" loading="lazy"></li>
+          <li><img src="../img/marcas/anna-park.png" width="200" height="200" alt="Anna Park" loading="lazy"></li>
+          <li><img src="../img/marcas/semillas-gauchas.png" width="200" height="200" alt="Semillas Gauchas" loading="lazy"></li>
+          <li><img src="../img/marcas/kalena.png" width="200" height="200" alt="Kalena" loading="lazy"></li>
+          <li><img src="../img/marcas/porongo.png" width="200" height="200" alt="Porongo" loading="lazy"></li>
+          <li><img src="../img/marcas/fincas-el-paraiso.png" width="200" height="200" alt="Fincas El Paraíso" loading="lazy"></li>
+          <li><img src="../img/marcas/pampa-gourmet.png" width="200" height="200" alt="Pampa Gourmet" loading="lazy"></li>
+          <li><img src="../img/marcas/tucangua.png" width="200" height="200" alt="Tucanguá" loading="lazy"></li>
+          <li><img src="../img/marcas/familia-cecchin.png" width="200" height="200" alt="Familia Cecchin" loading="lazy"></li>
+          <li><img src="../img/marcas/la-oberena.png" width="200" height="200" alt="La Obereña" loading="lazy"></li>
+          <li><img src="../img/marcas/leon-de-poncho.png" width="200" height="200" alt="León de Poncho" loading="lazy"></li>
+          <li><img src="../img/marcas/jesper.png" width="200" height="200" alt="Jesper" loading="lazy"></li>
+          <li><img src="../img/marcas/qui-noa.png" width="200" height="200" alt="Qui-noa" loading="lazy"></li>
+          <li><img src="../img/marcas/balaju.png" width="200" height="200" alt="Balajú" loading="lazy"></li>
+          <li><img src="../img/marcas/picada-vieja.png" width="200" height="200" alt="Picada Vieja" loading="lazy"></li>
+          <li><img src="../img/marcas/sentido-comun.png" width="200" height="200" alt="Sentido Común" loading="lazy"></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap pub__sec" id="como">
+    <h2>Cómo empezar a comprar por mayor</h2>
+    <ol class="pub__pasos">
+      <li><h3>Pedí el alta</h3><p>Contanos qué comercio tenés, la localidad y el código postal. No hace falta tener un pedido armado.</p></li>
+      <li><h3>Recibí tu usuario</h3><p>Entrás con tu CUIT y ves tu lista de precios y el stock del día.</p></li>
+      <li><h3>Pedí cuando quieras</h3><p>Armás el pedido desde la compu o el celular y te confirmamos por mail.</p></li>
+    </ol>
+  </div>
+
+  <div class="wrap pub__sec pub__dos" id="zonas">
+    <div>
+      <h2>Zonas y envíos</h2>
+      <dl class="pub__zonas">
+        <dt>CABA y provincia de Buenos Aires</dt><dd>Confirmamos la cobertura con la localidad y el código postal de tu comercio.</dd>
+        <dt>Interior del país</dt><dd>Despachamos al transporte que nos indiques. El costo y el tramo desde el transporte hasta tu comercio quedan a tu cargo.</dd>
+        <dt>Desde Mataderos</dt><dd>Preparamos los pedidos en Av. Eva Perón 5161, CABA.</dd>
+      </dl>
+    </div>
+    <form class="pub__alta" id="alta" data-cliente novalidate aria-labelledby="alta-h">
+      <h2 id="alta-h">Quiero ser cliente</h2>
+      <div class="campo"><label for="cl-tipo">Tipo de negocio</label><select id="cl-tipo" name="tipo"><option>Dietética o almacén natural</option><option>Tienda de productos orgánicos</option><option>Tienda online</option><option>Gastronomía</option><option>Comercio especializado</option><option>Otro</option></select></div>
+      <div class="campo"><label for="cl-nom">Nombre del comercio</label><input id="cl-nom" name="nom" autocomplete="organization"></div>
+      <div class="campo"><label for="cl-zona">Localidad y código postal</label><input id="cl-zona" name="zona" autocomplete="off" placeholder="Ej.: Ramos Mejía, 1704"></div>
+      <div class="campo"><label for="cl-cuit">CUIT (opcional)</label><input id="cl-cuit" name="cuit" inputmode="numeric" autocomplete="off" aria-describedby="cl-err"></div>
+      <div class="campo"><label for="cl-int">Qué productos te interesan (opcional)</label><textarea id="cl-int" name="interes" placeholder="Ej.: yerbas barbacuá y harinas integrales"></textarea></div>
+      <p class="alta__err" id="cl-err" data-cliente-err aria-live="polite"></p>
+      <button class="btn btn--cielo" type="submit">Enviar por WhatsApp</button>
+      <p class="nota">Te responde el equipo mayorista desde el 11 6869-0196.</p>
+    </form>
+  </div>
+
+  <div class="wrap pub__sec" id="preguntas">
+    <h2>Preguntas frecuentes</h2>
+    <div class="pub__faq">
+      <details><summary>¿Venden yerba mate por mayor?</summary><p>Sí. Es una de nuestras categorías principales: orgánicas, barbacuá, despaladas y para tereré, de distintas marcas.</p></details>
+      <details><summary>¿Puedo combinar categorías en un mismo pedido?</summary><p>Sí. Podés juntar yerbas, harinas, mieles y almacén de distintos productores en un solo pedido.</p></details>
+      <details><summary>¿Son todos productos orgánicos?</summary><p>No. También hay productos naturales y gourmet. Solo dicen «orgánico» los que tienen esa certificación.</p></details>
+      <details><summary>¿Venden fuera de CABA?</summary><p>Sí. Atendemos comercios de CABA y de la provincia de Buenos Aires, y despachamos al interior por el transporte que nos indiques.</p></details>
+      <details><summary>¿Cómo hago los pedidos una vez que soy cliente?</summary><p>Entrás a esta página con tu CUIT y tu clave, armás el pedido con tus precios y lo mandás a cualquier hora. Te confirmamos por mail.</p></details>
+      <details><summary>¿Cómo conozco las condiciones mayoristas?</summary><p>Completá el formulario de alta o escribinos al WhatsApp mayorista con tu tipo de comercio, localidad y código postal. Las condiciones dependen de la zona y del tipo de cliente.</p></details>
+    </div>
+  </div>
+
+  <div class="wrap pub__sec pub__contacto" id="contacto">
+    <h2>Dónde estamos</h2>
+    <ul>
+      <li><b>Av. Eva Perón 5161, Mataderos, CABA</b> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Eva%20Per%C3%B3n%205161%2C%20CABA">Cómo llegar</a></li>
+      <li>Lunes a viernes de 8 a 17 h</li>
+      <li>WhatsApp mayorista: <a href="https://wa.me/5491168690196">11 6869-0196</a> · <a href="mailto:info@semillaviva.com.ar">info@semillaviva.com.ar</a></li>
+    </ul>
   </div>
 </section>
 
@@ -277,7 +414,7 @@ main { min-height: 70vh; }
     <div class="lista__head">
       <div>
         <p class="nota mayus">Tu lista de precios</p>
-        <h1 id="li-h" tabindex="-1" data-com-n>Dietética de prueba</h1>
+        <h2 class="h1" id="li-h" tabindex="-1" data-com-n>Dietética de prueba</h2>
         <ul class="cond">
           <li>Lista: <b>Mayorista CABA</b> (ejemplo)</li>
           <li>Pedido mínimo: <b data-min></b> (ejemplo)</li>
@@ -326,7 +463,7 @@ main { min-height: 70vh; }
 <section class="screen" data-screen="enviado" aria-labelledby="en-h" hidden>
   <div class="wrap enviado">
     <p class="nota" data-nro></p>
-    <h1 id="en-h" tabindex="-1">Pedido enviado</h1>
+    <h2 class="h1" id="en-h" tabindex="-1">Pedido enviado</h2>
     <p class="resumen" data-resumen></p>
     <ol class="pasos" data-pasos>
       <li class="paso"><span class="paso__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><b>Entró a Contabilium</b><span data-paso1></span></p></li>
@@ -346,7 +483,7 @@ main { min-height: 70vh; }
 <section class="screen" data-screen="recibe" aria-labelledby="re-h" hidden>
   <div class="wrap">
     <p class="nota mayus">Lo que ve SEMILLA VIVA</p>
-    <h1 id="re-h" tabindex="-1">Así llega el pedido</h1>
+    <h2 class="h1" id="re-h" tabindex="-1">Así llega el pedido</h2>
     <p class="lead">Cada pedido del portal queda en esta lista y en Contabilium. Desde acá también se da de alta a un comercio nuevo.</p>
     <div class="recibe">
       <div class="bloque">
@@ -608,6 +745,24 @@ main { min-height: 70vh; }
     $('[data-alta-ok]').textContent = `Listo: ${nom} ya puede entrar con el CUIT ${cuit}.${alta.mail.value.trim() ? ` La clave le llega a ${alta.mail.value.trim()}.` : ''}`;
   });
 
+  /* ---------- página pública: marcas en movimiento y pedido de alta ---------- */
+  const track = $('.pub__marcas-track');
+  if (track) [...track.children].forEach((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $('img', c).alt = ''; track.appendChild(c); });
+
+  const cli = $('[data-cliente]');
+  cli.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nom = cli.nom.value.trim(), zona = cli.zona.value.trim(), dig = cli.cuit.value.replace(/\D/g, '');
+    const okCuit = !dig || dig.length === 11;
+    cli.nom.setAttribute('aria-invalid', !nom); cli.zona.setAttribute('aria-invalid', !zona); cli.cuit.setAttribute('aria-invalid', !okCuit);
+    const err = !nom ? 'Falta el nombre del comercio.' : !zona ? 'Falta la localidad y el código postal.' : !okCuit ? 'El CUIT tiene 11 números, por ejemplo 30-12345678-9.' : '';
+    $('[data-cliente-err]').textContent = err;
+    if (err) { (!nom ? cli.nom : !zona ? cli.zona : cli.cuit).focus(); return; }
+    const texto = ['Hola, quiero ser cliente mayorista de SEMILLA VIVA.', `• Tipo de negocio: ${cli.tipo.value}`, `• Comercio: ${nom}`, `• Localidad y código postal: ${zona}`,
+      dig ? `• CUIT: ${dig.slice(0, 2)}-${dig.slice(2, 10)}-${dig.slice(10)}` : '', cli.interes.value.trim() ? `• Me interesa: ${cli.interes.value.trim()}` : ''].filter(Boolean).join('\n');
+    window.open(`https://wa.me/5491168690196?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+  });
+
   /* ---------- ingreso y pantallas ---------- */
   $('[data-ingreso]').addEventListener('submit', (e) => { e.preventDefault(); store.set('svm-in', true); location.hash = '#lista'; });
   $('[data-salir]').addEventListener('click', () => { store.del('svm-in'); location.hash = '#ingreso'; });
@@ -617,6 +772,14 @@ main { min-height: 70vh; }
   const mostrar = () => {
     let s = location.hash.slice(1);
     const dentro = store.get('svm-in', false);
+    /* los enlaces internos de la página pública (#alta, #zonas…) se quedan en ella */
+    const ancla = s && !PANTALLAS.includes(s) ? document.getElementById(s) : null;
+    if (ancla && ancla.closest('[data-screen="ingreso"]')) {
+      $$('[data-screen]').forEach((el) => { el.hidden = el.dataset.screen !== 'ingreso'; });
+      document.body.dataset.en = 'ingreso'; $('[data-user]').hidden = !dentro; cerrar();
+      ancla.scrollIntoView({ block: 'start' }); primera = false;
+      return;
+    }
     if (!PANTALLAS.includes(s)) s = dentro ? 'lista' : 'ingreso';
     if (s !== 'ingreso' && !dentro) s = 'ingreso';
     const orden = store.get('svm-orden', null);
@@ -627,7 +790,7 @@ main { min-height: 70vh; }
     cerrar();
     if (s === 'enviado') pintarEnviado(orden);
     if (s === 'recibe') pintarRecibe();
-    if (!primera) { window.scrollTo(0, 0); $(`[data-screen="${s}"] h1`).focus({ preventScroll: true }); }
+    if (!primera) { window.scrollTo(0, 0); $(`[data-screen="${s}"] [tabindex="-1"]`).focus({ preventScroll: true }); }
     primera = false;
   };
   addEventListener('hashchange', mostrar);
